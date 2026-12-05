@@ -3,7 +3,8 @@
 This repository holds a ROS 2 port of the UKM lower limb exoskeleton simulation. It merges the three
 ROS 1 packages into one ROS 2 package, `lle`, and adds a Tkinter GUI for gait control, data
 logging and publication-quality figures.
-Credit to my former student Mohammed Soleimani Amiri for the ROS1 repo.
+
+#Credit to my former student Mohammed Soleimani Amiri for the ROS1 repo.
 
 | ROS 1 package (Gazebo Classic) | What it held | Where it lives now |
 |---|---|---|
