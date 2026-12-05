@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control description of the LLE.
+  As in the ROS 1 setup (EffortJointInterface + effort_controllers), every joint is
+  torque (effort) driven; the position loop is closed by the joint trajectory
+  controller's PID gains (config/controllers.yaml). Measured position, velocity
+  and the applied effort are exported as state interfaces for logging.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="lle_joint_interfaces" params="name max_effort">
+    <joint name="${name}">
+      <command_interface name="effort">
+        <param name="min">-${max_effort}</param>
+        <param name="max">${max_effort}</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="lle_ros2_control" params="controllers_file">
+    <ros2_control name="LLESystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <xacro:lle_joint_interfaces name="j_hip_r" max_effort="${hk_effort}"/>
+      <xacro:lle_joint_interfaces name="j_knee_r" max_effort="${hk_effort}"/>
+      <xacro:lle_joint_interfaces name="j_foot_r" max_effort="${a_effort}"/>
+      <xacro:lle_joint_interfaces name="j_hip_l" max_effort="${hk_effort}"/>
+      <xacro:lle_joint_interfaces name="j_knee_l" max_effort="${hk_effort}"/>
+      <xacro:lle_joint_interfaces name="j_foot_l" max_effort="${a_effort}"/>
+    </ros2_control>
+
+    <gazebo>
+        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+          <parameters>${controllers_file}</parameters>
+        </plugin>
+    </gazebo>
+  </xacro:macro>
+</robot>

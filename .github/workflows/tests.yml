@@ -1,0 +1,13 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  python-unit-tests:
+    # Gait generation, analysis and plotting are ROS-independent and tested here.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy matplotlib pytest
+      - run: cd lle && python -m pytest -q test

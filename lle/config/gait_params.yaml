@@ -1,0 +1,28 @@
+# Gait generator parameters (lle/gait_generator.py). All gait parameters can be
+# changed at run time from the GUI or with `ros2 param set /gait_generator <name> <value>`.
+gait_generator:
+  ros__parameters:
+    pattern: normative          # normative | sine (ROS 1 walker.py CPG) | csv
+    csv_file: ""                # gait_cycle_pct,hip_deg,knee_deg,ankle_deg (see gait_data/)
+    cycle_period: 2.0           # s per gait cycle (stride)
+    step_length: 0.40           # m
+    reference_step_length: 0.40 # m represented by the unscaled pattern
+    hip_gain: 1.0
+    knee_gain: 1.0
+    ankle_gain: 1.0
+    hip_offset_deg: 0.0
+    knee_offset_deg: 0.0
+    ankle_offset_deg: 0.0
+    ramp_cycles: 1.0            # fade-in/out duration at start/stop, in cycles
+    # anatomical -> URDF joint sign (all LLE joints rotate about +x, +y is forward):
+    # hip flexion = +q, knee flexion = -q, ankle dorsiflexion = +q
+    joint_sign:
+      hip: 1.0
+      knee: -1.0
+      ankle: 1.0
+    controller: gait_controller
+    rate: 100.0                 # Hz reference / phase publishing
+    trajectory_rate: 20.0       # Hz look-ahead trajectory updates
+    horizon: 0.5                # s look-ahead
+    sample_dt: 0.02             # s between trajectory points
+    auto_start: false
