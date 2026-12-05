@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<!--
+  LLE worn by a patient (ROS 2 Humble / Gazebo Fortress).
+
+  The exoskeleton model is included unchanged from the 'lle' package. A patient body
+  built from simple primitives is rigidly attached to the exoskeleton segments
+  (thigh to femur cuff, shank to leg cuff, foot to foot plate, pelvis/trunk to the frame),
+  so the patient's segment masses and inertias load the exoskeleton joints exactly as a
+  strapped-in user would (assuming no soft-tissue/cuff compliance).
+
+  Segment parameters follow Winter's anthropometric tables (Winter, Biomechanics and
+  Motor Control of Human Movement, 4th ed., 2009, Table 4.1): fractions of body mass,
+  centre-of-mass location from the proximal joint and radius of gyration about the CoM.
+  Thigh and shank lengths are taken from the exoskeleton (the patient is fitted to the
+  device), so the default stature is 0.41 m / 0.245 = 1.67 m.
+
+  Arguments (all optional):
+    patient_mass      [kg]  total body mass                      (default 70)
+    patient_height    [m]   stature, used for trunk/head/arms/foot (default 1.67)
+    hip_half_width    [m]   half distance between hip joint centres (default 0.10)
+    + every argument of lle/urdf/lle.urdf.xacro (controllers_file, effort limits, ...)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="lle_patient">
+
+  <xacro:arg name="patient_mass" default="70.0"/>
+  <xacro:arg name="patient_height" default="1.67"/>
+  <xacro:arg name="hip_half_width" default="0.10"/>
+
+  <!-- unchanged exoskeleton -->
+  <xacro:include filename="$(find lle)/urdf/lle.urdf.xacro"/>
+
+  <xacro:property name="M" value="$(arg patient_mass)"/>
+  <xacro:property name="H" value="$(arg patient_height)"/>
+  <xacro:property name="hw" value="$(arg hip_half_width)"/>
+
+  <!-- Exoskeleton segment lengths (from lle.urdf.xacro) -->
+  <xacro:property name="L_thigh" value="0.41"/>
+  <xacro:property name="L_shank" value="0.403"/>
+  <xacro:property name="L_foot" value="${0.152 * H}"/>
+
+  <!-- Winter (2009): mass fraction, CoM (fraction of length from proximal), radius of gyration about CoM -->
+  <xacro:property name="m_thigh" value="${0.100 * M}"/>
+  <xacro:property name="m_shank" value="${0.0465 * M}"/>
+  <xacro:property name="m_foot" value="${0.0145 * M}"/>
+  <xacro:property name="m_hat" value="${0.678 * M}"/>
+  <xacro:property name="c_thigh" value="0.433"/>
+  <xacro:property name="c_shank" value="0.433"/>
+  <xacro:property name="k_thigh" value="0.323"/>
+  <xacro:property name="k_shank" value="0.302"/>
+  <xacro:property name="k_foot" value="0.475"/>
+  <xacro:property name="r_thigh" value="0.075"/>
+  <xacro:property name="r_shank" value="0.050"/>
+
+  <!-- Lateral (x) position of each exoskeleton frame in the base frame, from the joint
+       origins in lle.urdf.xacro: hip_r 0.26, knee_r +0.02, ankle_r -0.065;
+       hip_l -0.26, knee_l +0.075 (y +0.015), ankle_l 0 -->
+  <xacro:property name="x_femur_r" value="0.26"/>
+  <xacro:property name="x_leg_r" value="0.28"/>
+  <xacro:property name="x_foot_r" value="0.215"/>
+  <xacro:property name="x_femur_l" value="-0.26"/>
+  <xacro:property name="x_leg_l" value="-0.185"/>
+  <xacro:property name="x_foot_l" value="-0.185"/>
+  <xacro:property name="y_leg_l" value="0.015"/>
+
+  <!-- Colours are written inline in every visual: the URDF parser only resolves
+       material names for the first visual of a link. -->
+  <xacro:property name="patient_colors" value="${dict(skin='0.87 0.70 0.58 1.0',
+      shirt='0.35 0.45 0.60 1.0', trousers='0.25 0.27 0.32 1.0', shoe='0.95 0.95 0.95 1.0')}"/>
+  <xacro:macro name="pmat" params="n">
+    <material name="patient_${n}"><color rgba="${patient_colors[n]}"/></material>
+  </xacro:macro>
+
+  <!-- Long-bone segment: cylinder along -z from the proximal joint, CoM at c*L -->
+  <xacro:macro name="limb_segment" params="name parent xoff yoff L r m c k color">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 ${-L / 2}" rpy="0 0 0"/>
+        <geometry><cylinder length="${L}" radius="${r}"/></geometry>
+        <xacro:pmat n="${color}"/>
+      </visual>
+      <visual>
+        <origin xyz="0 0 ${-L}" rpy="0 0 0"/>
+        <geometry><sphere radius="${r * 0.9}"/></geometry>
+        <xacro:pmat n="${color}"/>
+      </visual>
+      <inertial>
+        <origin xyz="0 0 ${-c * L}" rpy="0 0 0"/>
+        <mass value="${m}"/>
+        <inertia ixx="${m * (k * L) ** 2}" ixy="0" ixz="0"
+                 iyy="${m * (k * L) ** 2}" iyz="0" izz="${0.5 * m * r ** 2}"/>
+      </inertial>
+    </link>
+    <joint name="${name}_attach" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${xoff} ${yoff} 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Foot: box from 0.05 m behind the ankle forward (+y), sole 0.07 m below the ankle -->
+  <xacro:macro name="patient_foot" params="name parent xoff yoff">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 ${L_foot / 2 - 0.05} -0.04" rpy="0 0 0"/>
+        <geometry><box size="0.09 ${L_foot} 0.06"/></geometry>
+        <xacro:pmat n="shoe"/>
+      </visual>
+      <inertial>
+        <origin xyz="0 ${L_foot / 2 - 0.05} -0.04" rpy="0 0 0"/>
+        <mass value="${m_foot}"/>
+        <inertia ixx="${m_foot * (k_foot * L_foot) ** 2}" ixy="0" ixz="0"
+                 iyy="${m_foot * (0.09 ** 2 + 0.06 ** 2) / 12}" iyz="0"
+                 izz="${m_foot * (k_foot * L_foot) ** 2}"/>
+      </inertial>
+    </link>
+    <joint name="${name}_attach" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${xoff} ${yoff} 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Legs: patient hip centres at x = +-hw, inside the exoskeleton frame -->
+  <xacro:limb_segment name="patient_thigh_r" parent="right_femur" xoff="${hw - x_femur_r}" yoff="0"
+    L="${L_thigh}" r="${r_thigh}" m="${m_thigh}" c="${c_thigh}" k="${k_thigh}" color="trousers"/>
+  <xacro:limb_segment name="patient_shank_r" parent="right_leg" xoff="${hw - x_leg_r}" yoff="0"
+    L="${L_shank}" r="${r_shank}" m="${m_shank}" c="${c_shank}" k="${k_shank}" color="trousers"/>
+  <xacro:patient_foot name="patient_foot_r" parent="right_foot" xoff="${hw - x_foot_r}" yoff="0"/>
+
+  <xacro:limb_segment name="patient_thigh_l" parent="left_femur" xoff="${-hw - x_femur_l}" yoff="0"
+    L="${L_thigh}" r="${r_thigh}" m="${m_thigh}" c="${c_thigh}" k="${k_thigh}" color="trousers"/>
+  <xacro:limb_segment name="patient_shank_l" parent="left_leg" xoff="${-hw - x_leg_l}" yoff="${-y_leg_l}"
+    L="${L_shank}" r="${r_shank}" m="${m_shank}" c="${c_shank}" k="${k_shank}" color="trousers"/>
+  <xacro:patient_foot name="patient_foot_l" parent="left_foot" xoff="${-hw - x_foot_l}" yoff="${-y_leg_l}"/>
+
+  <!-- Upper body (head-arms-trunk), strapped to the exoskeleton frame. The frame is fixed
+       to the world (suspended rig), so this mass does not load the joints; it is included
+       for completeness and visualisation. Hip joint centres are at z = 0.885 m. -->
+  <xacro:property name="z_hip" value="0.885"/>
+  <xacro:property name="L_trunk" value="${0.288 * H}"/>
+  <link name="patient_upper_body">
+    <visual>  <!-- pelvis -->
+      <origin xyz="0 0 0.04" rpy="0 0 0"/>
+      <geometry><box size="${2 * hw + 0.14} 0.20 0.16"/></geometry>
+      <xacro:pmat n="trousers"/>
+    </visual>
+    <visual>  <!-- trunk -->
+      <origin xyz="0 0 ${0.12 + L_trunk / 2}" rpy="0 0 0"/>
+      <geometry><box size="${2 * hw + 0.12} 0.20 ${L_trunk}"/></geometry>
+      <xacro:pmat n="shirt"/>
+    </visual>
+    <visual>  <!-- neck -->
+      <origin xyz="0 0 ${0.12 + L_trunk + 0.04}" rpy="0 0 0"/>
+      <geometry><cylinder length="0.08" radius="0.05"/></geometry>
+      <xacro:pmat n="skin"/>
+    </visual>
+    <visual>  <!-- head -->
+      <origin xyz="0 0.01 ${0.12 + L_trunk + 0.08 + 0.11}" rpy="0 0 0"/>
+      <geometry><sphere radius="0.11"/></geometry>
+      <xacro:pmat n="skin"/>
+    </visual>
+    <xacro:macro name="arm" params="side">
+      <visual>  <!-- upper arm -->
+        <origin xyz="${side * (hw + 0.13)} 0 ${0.12 + L_trunk - 0.04 - 0.186 * H / 2}" rpy="0 0 0"/>
+        <geometry><cylinder length="${0.186 * H}" radius="0.045"/></geometry>
+        <xacro:pmat n="shirt"/>
+      </visual>
+      <visual>  <!-- forearm + hand -->
+        <origin xyz="${side * (hw + 0.13)} 0 ${0.12 + L_trunk - 0.04 - 0.186 * H - 0.254 * H / 2}" rpy="0 0 0"/>
+        <geometry><cylinder length="${0.254 * H}" radius="0.035"/></geometry>
+        <xacro:pmat n="skin"/>
+      </visual>
+    </xacro:macro>
+    <xacro:arm side="1"/>
+    <xacro:arm side="-1"/>
+    <inertial>
+      <origin xyz="0 0 ${0.12 + 0.626 * L_trunk}" rpy="0 0 0"/>
+      <mass value="${m_hat}"/>
+      <inertia ixx="${m_hat * (0.496 * L_trunk) ** 2}" ixy="0" ixz="0"
+               iyy="${m_hat * (0.496 * L_trunk) ** 2}" iyz="0" izz="${m_hat * 0.12 ** 2}"/>
+    </inertial>
+  </link>
+  <joint name="patient_upper_body_attach" type="fixed">
+    <parent link="base_link"/>
+    <child link="patient_upper_body"/>
+    <origin xyz="0 0 ${z_hip}" rpy="0 0 0"/>
+  </joint>
+</robot>
