@@ -11,3 +11,4 @@ jobs:
           python-version: '3.10'
       - run: pip install 'numpy<2' scipy matplotlib pytest  # Humble/Jammy ships NumPy 1.21
       - run: cd lle && python -m pytest -q test
+      - run: PYTHONPATH=lle:lle_patient python -m pytest -q lle_patient/test

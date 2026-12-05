@@ -16,6 +16,17 @@ logging and publication-quality figures.
 
 ![GUI](docs/images/gui.png)
 
+## Patient wearing the exoskeleton (`lle_patient`)
+
+The companion package [`lle_patient`](lle_patient/README.md) puts a 70 kg patient model into the
+exoskeleton, with segment parameters from Winter's anthropometric tables. It also opens a separate
+window that plots **desired vs actual** joint trajectories during the Gazebo simulation. It reuses
+`lle` unchanged:
+
+```bash
+ros2 launch lle_patient patient_sim.launch.py
+```
+
 ## Contents
 
 ```
@@ -35,6 +46,7 @@ lle/
 ├── lle/plotting.py              journal-style figures + `plot_gait` CLI
 ├── lle/gui/                     Tkinter GUI (app.py) and its ROS 2 bridge
 └── test/test_gait.py            unit tests
+run_lle.sh                       opens the simulation, GUI, plotter and a command shell in separate terminals
 ```
 
 ## Install and build
@@ -70,6 +82,24 @@ Launch arguments are `headless`, `lle_gui`, `rviz`, `world`, `spawn_z`, `gait_pa
 The startup sequence is: Gazebo starts, the model spawns, then `joint_state_broadcaster` loads,
 then `gait_controller`, then the gait generator and the GUI. As in ROS 1, the exoskeleton frame is
 fixed to the world, like a suspended test rig.
+
+### In separate terminals
+
+`run_lle.sh` opens each part of the system in its own terminal. Terminal 1 runs Gazebo, the
+controllers and the gait generator. After `/gait_generator` comes up, the script opens the GUI, the
+desired vs actual plotter (patient mode only) and a shell with ROS already set up for service calls.
+
+```bash
+cd ~/lle_ws/src/2026lle
+./run_lle.sh                                  # patient simulation (lle_patient), 4 terminals
+./run_lle.sh lle                              # exoskeleton only (lle), 3 terminals
+./run_lle.sh patient auto_start:=true         # extra arguments are passed to the launch file
+TERM_APP=xterm ./run_lle.sh                   # gnome-terminal | xterm | terminator | tmux
+```
+
+The script finds the workspace from where it sits (set `LLE_WS` to override). It uses the first
+terminal program it finds unless `TERM_APP` is set. Under WSL2, `xterm` or `tmux` is the most reliable.
+Press Ctrl+C in the "1 Simulation" terminal to stop.
 
 ### Without the GUI
 
