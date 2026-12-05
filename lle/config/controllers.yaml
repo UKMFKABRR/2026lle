@@ -1,11 +1,11 @@
-# ros2_control configuration for the LLE (ROS 2 Jazzy, gz_ros2_control).
+# ros2_control configuration for the LLE (ROS 2 Humble, gz_ros2_control with Gazebo Fortress).
 #
 # ROS 1 equivalent: lle_control/config/lle_control.yaml
 #   joint_state_controller              -> joint_state_broadcaster
 #   j_*_position_controller (effort PID) -> one joint_trajectory_controller with
 #                                           effort command interface + per-joint PID
 #
-# The PID gains were re-tuned for ROS 2/Gazebo Harmonic (the ROS 1 values, kept below
+# The PID gains were re-tuned for ROS 2/Gazebo (the ROS 1 values, kept below
 # as comments, were asymmetric between legs and had a negative derivative gain).
 controller_manager:
   ros__parameters:

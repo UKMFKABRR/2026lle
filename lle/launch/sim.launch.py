@@ -1,4 +1,4 @@
-"""Gazebo Harmonic simulation of the LLE with ros2_control, gait generator and GUI.
+"""Gazebo Fortress (ROS 2 Humble) simulation of the LLE with ros2_control, gait generator and GUI.
 
     ros2 launch lle sim.launch.py                 # Gazebo GUI + Tkinter GUI
     ros2 launch lle sim.launch.py headless:=true  # no Gazebo window (server only)
@@ -48,7 +48,7 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': gz_args, 'on_exit_shutdown': 'true'}.items())
+        launch_arguments={'gz_args': gz_args, 'gz_version': '6'}.items())
 
     rsp = Node(package='robot_state_publisher', executable='robot_state_publisher', output='screen',
                parameters=[{'robot_description': robot_description}, use_sim_time])
@@ -80,6 +80,8 @@ def generate_launch_description():
                 parameters=[use_sim_time], condition=IfCondition(LaunchConfiguration('rviz')))
 
     return LaunchDescription(args + [
+        # Fortress reads IGN_GAZEBO_RESOURCE_PATH; GZ_SIM_RESOURCE_PATH is its newer name
+        AppendEnvironmentVariable('IGN_GAZEBO_RESOURCE_PATH', os.path.dirname(pkg)),
         AppendEnvironmentVariable('GZ_SIM_RESOURCE_PATH', os.path.dirname(pkg)),
         gazebo, clock_bridge, rsp, spawn,
         RegisterEventHandler(OnProcessExit(target_action=spawn, on_exit=[jsb])),

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  Lower Limb Exoskeleton (LLE) - ROS 2 / Gazebo Harmonic model.
+  Lower Limb Exoskeleton (LLE) - ROS 2 Humble / Gazebo Fortress model.
 
   Ported from the ROS 1 package UKMFKABRR/lle_description (urdf/lle.xacro).
   Link geometry, joint origins, masses and inertias are kept unchanged.

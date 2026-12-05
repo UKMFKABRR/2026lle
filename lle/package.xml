@@ -4,7 +4,7 @@
   <name>lle</name>
   <version>2.0.0</version>
   <description>
-    Lower Limb Exoskeleton (LLE) for ROS 2 Jazzy and Gazebo Harmonic: robot description,
+    Lower Limb Exoskeleton (LLE) for ROS 2 Humble and Gazebo Fortress: robot description,
     ros2_control configuration, Gazebo simulation, gait trajectory generator and a Tkinter GUI
     for gait command, live joint monitoring, data logging and publication-quality figures.
     Integrates the ROS 1 packages lle_description, lle_control and lle_gazebo.
