@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!--
+  Lower Limb Exoskeleton (LLE) - ROS 2 Humble / Gazebo Fortress model.
+
+  Ported from the ROS 1 package UKMFKABRR/lle_description (urdf/lle.xacro).
+  Link geometry, joint origins, masses and inertias are kept unchanged.
+  Changes for ROS 2 (see README "Changes from the ROS 1 model"):
+    * meshes are referenced with file:// so both RViz 2 and Gazebo resolve them
+    * <transmission>/gazebo_ros_control replaced by a <ros2_control> block
+      for gz_ros2_control (see lle.ros2_control.xacro)
+    * joint velocity limits raised from 0.5 rad/s so that physiological
+      gait speeds are reachable; values are xacro arguments
+    * small viscous joint damping added for numerical stability
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="lle">
+
+  <xacro:arg name="controllers_file" default="$(find lle)/config/controllers.yaml"/>
+  <xacro:arg name="hip_knee_effort" default="30.0"/>
+  <xacro:arg name="ankle_effort" default="10.0"/>
+  <xacro:arg name="joint_velocity" default="8.0"/>
+  <xacro:arg name="joint_damping" default="0.05"/>
+
+  <xacro:property name="mesh_dir" value="file://$(find lle)/meshes"/>
+  <xacro:property name="hk_effort" value="$(arg hip_knee_effort)"/>
+  <xacro:property name="a_effort" value="$(arg ankle_effort)"/>
+  <xacro:property name="vel" value="$(arg joint_velocity)"/>
+  <xacro:property name="damping" value="$(arg joint_damping)"/>
+
+  <xacro:include filename="$(find lle)/urdf/materials.xacro"/>
+
+  <!-- Generic mesh link: identical visual and collision mesh -->
+  <xacro:macro name="mesh_link" params="name mesh xyz rpy color mass ixx ixy ixz iyy iyz izz">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <geometry><mesh filename="${mesh_dir}/${mesh}"/></geometry>
+        <material name="${color}"/>
+      </visual>
+      <collision>
+        <origin xyz="${xyz}" rpy="${rpy}"/>
+        <geometry><mesh filename="${mesh_dir}/${mesh}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="${mass}"/>
+        <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}" iyy="${iyy}" iyz="${iyz}" izz="${izz}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="sagittal_joint" params="name parent child xyz rpy:='0 0 0' lower upper effort">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <axis xyz="1 0 0"/>
+      <limit effort="${effort}" velocity="${vel}" lower="${lower}" upper="${upper}"/>
+      <dynamics damping="${damping}" friction="0.0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- The exoskeleton frame is fixed to the world (suspended test rig), as in ROS 1 -->
+  <link name="world"/>
+  <joint name="joint_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <xacro:mesh_link name="base_link" mesh="base_link.STL" xyz="0.193 -0.26 0.845" rpy="0 0 3.14"
+    color="blue" mass="0.478425130329681"
+    ixx="0.00301717973628494" ixy="-3.18755438710738E-17" ixz="-6.24500451351651E-17"
+    iyy="0.0176625083227497" iyz="-0.000444787144430361" izz="0.015853003043962"/>
+
+  <!-- ===================== Right leg ===================== -->
+  <xacro:mesh_link name="right_femur" mesh="right_femur.STL" xyz="-0.025 0 0.00" rpy="3.14 1.57 0"
+    color="darkgray" mass="0.29439"
+    ixx="0.00012141" ixy="-5.9435E-08" ixz="6.4283E-05" iyy="0.0057442" iyz="4.0889E-10" izz="0.0058564"/>
+  <xacro:sagittal_joint name="j_hip_r" parent="base_link" child="right_femur"
+    xyz="0.26 0 0.885" lower="-2.5" upper="2.5" effort="${hk_effort}"/>
+
+  <xacro:mesh_link name="right_leg" mesh="right_leg.STL" xyz="-0.045 0 0.0" rpy="1.57 0 1.57"
+    color="darkgray" mass="0.21595"
+    ixx="0.0043362" ixy="6.0023E-08" ixz="6.8343E-10" iyy="8.6947E-05" iyz="-9.425E-05" izz="0.0044098"/>
+  <xacro:sagittal_joint name="j_knee_r" parent="right_femur" child="right_leg"
+    xyz="0.02 0 -0.41" lower="-2.5" upper="2.5" effort="${hk_effort}"/>
+
+  <xacro:mesh_link name="right_foot" mesh="right_foot.STL" xyz="0.02 0.00 0" rpy="1.57 0 -1.57"
+    color="darkgray" mass="0.11504"
+    ixx="0.00029867" ixy="-0.00010337" ixz="5.7733E-05" iyy="0.00039778" iyz="6.4408E-05" izz="0.00044294"/>
+  <xacro:sagittal_joint name="j_foot_r" parent="right_leg" child="right_foot"
+    xyz="-0.065 0 -0.403" lower="-1" upper="1" effort="${a_effort}"/>
+
+  <!-- ===================== Left leg ===================== -->
+  <xacro:mesh_link name="left_femur" mesh="left_femur.STL" xyz="0.494 0 0.0" rpy="3.14 1.57 0"
+    color="darkgray" mass="0.29439"
+    ixx="0.0001284" ixy="0.00019812" ixz="-6.4243E-05" iyy="0.0057373" iyz="2.2662E-06" izz="0.0058564"/>
+  <xacro:sagittal_joint name="j_hip_l" parent="base_link" child="left_femur"
+    xyz="-0.26 0 0.885" rpy="-0.02 0 0" lower="-2.5" upper="2.5" effort="${hk_effort}"/>
+
+  <xacro:mesh_link name="left_leg" mesh="left_leg.STL" xyz="0.0 0.00 0.00" rpy="1.57 0 -1.57"
+    color="darkgray" mass="0.21595"
+    ixx="0.0043362" ixy="5.9528E-08" ixz="6.7246E-10" iyy="8.6947E-05" iyz="-9.425E-05" izz="0.0044098"/>
+  <xacro:sagittal_joint name="j_knee_l" parent="left_femur" child="left_leg"
+    xyz="0.075 0.015 -0.409" lower="-2.5" upper="2.5" effort="${hk_effort}"/>
+
+  <xacro:mesh_link name="left_foot" mesh="left_foot.STL" xyz="0.0 0.00 0" rpy="1.57 0 1.57"
+    color="darkgray" mass="0.11504"
+    ixx="0.00029867" ixy="-0.00010337" ixz="5.7733E-05" iyy="0.00039778" iyz="6.4408E-05" izz="0.00044294"/>
+  <xacro:sagittal_joint name="j_foot_l" parent="left_leg" child="left_foot"
+    xyz="0 0 -0.403" lower="-1" upper="1" effort="${a_effort}"/>
+
+  <!-- ros2_control hardware + Gazebo plugin -->
+  <xacro:include filename="$(find lle)/urdf/lle.ros2_control.xacro"/>
+  <xacro:lle_ros2_control controllers_file="$(arg controllers_file)"/>
+
+  <!-- Contact/friction properties carried over from lle.gazebo -->
+  <xacro:macro name="gz_link" params="name">
+    <gazebo reference="${name}">
+      <mu1>0.9</mu1>
+      <mu2>0.9</mu2>
+    </gazebo>
+  </xacro:macro>
+  <xacro:gz_link name="base_link"/>
+  <xacro:gz_link name="right_femur"/>
+  <xacro:gz_link name="right_leg"/>
+  <xacro:gz_link name="right_foot"/>
+  <xacro:gz_link name="left_femur"/>
+  <xacro:gz_link name="left_leg"/>
+  <xacro:gz_link name="left_foot"/>
+</robot>
