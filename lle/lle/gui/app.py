@@ -74,7 +74,7 @@ class LLEGui:
         self.status = tk.StringVar(value='offline' if bridge is None else 'connecting…')
         self.derived = tk.StringVar()
 
-        root.title('LLE gait control – ROS 2 / Gazebo')
+        root.title('LLE gait control – ROS 2 Humble / Gazebo')
         root.geometry('1400x880')
         style = ttk.Style(root)
         if 'clam' in style.theme_names():
@@ -314,7 +314,7 @@ class LLEGui:
         _, _, params, _, _ = self.bridge.snapshot()
         meta = {'subject': self.subject.get(), 'trial': self.trial.get(), 'notes': self.notes.get(),
                 'gait_params': params or self._param_values(), 'software': {'lle_git': _git_describe()},
-                'source': 'Gazebo Harmonic simulation via ros2_control (joint_state_broadcaster)'}
+                'source': 'Gazebo Fortress simulation via ros2_control (joint_state_broadcaster)'}
         prefix = f'{self.subject.get()}_{self.trial.get()}'.replace(' ', '_')
         path = self.recorder.start(self.out_dir.get(), prefix, meta)
         self.bridge.row_sink = self.recorder.write

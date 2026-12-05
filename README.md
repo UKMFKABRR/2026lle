@@ -10,7 +10,7 @@ logging and publication-quality figures.
 | [`lle_control`](https://github.com/UKMFKABRR/lle_control) | `ros_control` effort PID controllers | `lle/config/controllers.yaml` (`ros2_control`) |
 | [`lle_gazebo`](https://github.com/UKMFKABRR/lle_gazebo) | launch file, `walker.py` CPG gait, `lle.py` client | `lle/launch`, `lle/lle/gait_generator.py`, `lle/lle/gait_patterns.py` |
 
-**Target platform:** ROS 2 **Jazzy Jalisco** (LTS, Ubuntu 24.04), **Gazebo Harmonic** and `gz_ros2_control`.
+**Target platform:** ROS 2 **Humble Hawksbill** (LTS, Ubuntu 22.04), **Gazebo Fortress** (the Gazebo version paired with Humble) and `gz_ros2_control`.
 
 ![GUI](docs/images/gui.png)
 
@@ -25,7 +25,7 @@ lle/
 ├── config/gait_params.yaml      default gait parameters
 ├── launch/sim.launch.py         Gazebo + controllers + gait generator + GUI
 ├── launch/display.launch.py     RViz model viewer with joint sliders
-├── worlds/lle_rig.sdf           1 kHz physics world
+├── worlds/lle_rig.sdf           1 kHz physics world (Fortress)
 ├── gait_data/                   example reference-gait CSV (format for your own data)
 ├── lle/gait_patterns.py         gait trajectories (pure NumPy/SciPy)
 ├── lle/gait_generator.py        ROS 2 node: gait phase, start/stop ramps, trajectory streaming
@@ -38,10 +38,11 @@ lle/
 ## Install and build
 
 ```bash
-# ROS 2 Jazzy desktop on Ubuntu 24.04 is assumed (https://docs.ros.org/en/jazzy/Installation.html)
-sudo apt install ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-ros2-control \
-  ros-jazzy-ros2-controllers ros-jazzy-xacro ros-jazzy-joint-state-publisher-gui \
+# ROS 2 Humble desktop on Ubuntu 22.04 is assumed (https://docs.ros.org/en/humble/Installation.html)
+sudo apt install ros-humble-ros-gz ros-humble-gz-ros2-control ros-humble-ros2-control \
+  ros-humble-ros2-controllers ros-humble-xacro ros-humble-joint-state-publisher-gui \
   python3-numpy python3-scipy python3-matplotlib python3-tk
+# ros-humble-ros-gz installs Gazebo Fortress (`ign gazebo`). Do not set GZ_VERSION to another release.
 
 mkdir -p ~/lle_ws/src && cd ~/lle_ws/src
 git clone https://github.com/UKMFKABRR/2026lle.git
@@ -136,7 +137,7 @@ Example from an 8-cycle simulated trial (normative pattern, T = 2.0 s, step leng
   <img src="docs/images/torque_vs_gait_cycle.png" width="45%"/>
 </p>
 
-Tracking RMSE in that trial was 0.11–0.17° for every joint (see `docs/example_gait_metrics.csv`).
+Tracking RMSE in that trial (ROS 2 Humble + Gazebo Fortress) was 0.10–0.17° for every joint (see `docs/example_gait_metrics.csv`).
 
 ### Gait patterns: read this before citing
 
@@ -157,14 +158,14 @@ model leg length. The knee and ankle have their own gains.
 
 | Item | ROS 1 | ROS 2 | Why |
 |---|---|---|---|
-| Mesh paths | `package://lle_description/...` | `file://$(find lle)/...` | resolves in both Gazebo Harmonic and RViz 2 |
+| Mesh paths | `package://lle_description/...` | `file://$(find lle)/...` | resolves in both Gazebo Fortress and RViz 2 |
 | Control plugin | `gazebo_ros_control` + `<transmission>` | `gz_ros2_control` + `<ros2_control>` | ROS 2 API |
 | Controllers | six `effort_controllers/JointPositionController` | one `joint_trajectory_controller` with effort command and per-joint PID | smooth interpolation and one synchronised command for all joints |
-| PID gains | asymmetric between legs, negative D on right knee | symmetric, re-tuned (old values kept as comments) | stable tracking in Gazebo Harmonic |
+| PID gains | asymmetric between legs, negative D on right knee | symmetric, re-tuned (old values kept as comments) | stable tracking in Gazebo |
 | Joint velocity limit | 0.5 rad/s | 8 rad/s (xacro arg `joint_velocity`) | 0.5 rad/s cannot reach a physiological gait: the normative knee pattern peaks at about 4.4 rad/s at T = 1.5 s |
 | Hip/knee effort limit | 10 N·m (left knee 30) | 30 N·m (xacro arg `hip_knee_effort`); ankle 10 N·m | same for both legs |
 | Joint damping | none | 0.05 N·m·s/rad (xacro arg `joint_damping`) | numerical stability |
-| Gazebo materials | `Gazebo/Red`, ... | URDF colours | Gazebo Classic material scripts do not exist in Harmonic |
+| Gazebo materials | `Gazebo/Red`, ... | URDF colours | Gazebo Classic material scripts do not exist in Fortress |
 
 Link geometry, joint origins, axes, masses and inertias are unchanged.
 
