@@ -16,6 +16,17 @@ logging and publication-quality figures.
 
 ![GUI](docs/images/gui.png)
 
+## Patient wearing the exoskeleton (`lle_patient`)
+
+The companion package [`lle_patient`](lle_patient/README.md) puts a 70 kg patient model into the
+exoskeleton, with segment parameters from Winter's anthropometric tables. It also opens a separate
+window that plots **desired vs actual** joint trajectories during the Gazebo simulation. It reuses
+`lle` unchanged:
+
+```bash
+ros2 launch lle_patient patient_sim.launch.py
+```
+
 ## Contents
 
 ```
