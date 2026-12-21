@@ -52,10 +52,11 @@ class GazeboTrials(Node):
         trial_id = self.next_id
         self.next_id += 1
         msg = Float64MultiArray()
-        msg.data = [float(trial_id), float(seed), float(LOAD_CODES[load]),
-                    float(hip[0]), float(hip[1]), float(knee[0]), float(knee[1])]
+        data = [float(trial_id), float(seed), float(LOAD_CODES[load]),
+                float(hip[0]), float(hip[1]), float(knee[0]), float(knee[1])]
         if ranges is not None:
-            msg.data += [float(v) for v in ranges['hip']] + [float(v) for v in ranges['knee']]
+            data += [float(v) for v in ranges['hip']] + [float(v) for v in ranges['knee']]
+        msg.data = data
         self.pub.publish(msg)
         start = time.monotonic()
         while trial_id not in self.results:

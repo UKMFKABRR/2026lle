@@ -108,27 +108,41 @@ ros2 launch lle_dfsm dfsm_sim.launch.py ranges:=dfsm_ranges_gazebo.yaml  # use t
 * **Grid and search:** the same grid (19 gains from 1.25 to 8 V, 29 thicknesses from 200 to
   900 deg/s²) and the same search: Matérn 5/2 GP, fixed length scale 0.25, L/U = μ ∓ 2σ, ambiguity
   sampling and then confirmation from the rectangle centre, budget 200 per joint.
-* **Lockstep trials:** the hip and knee searches run together, so each Gazebo trial evaluates the
-  next hip pair and the next knee pair. Both legs use the same settings, and the right joints are
-  scored. A joint whose search has finished uses its best tested pair. Because hip and knee are
-  coupled in Gazebo, a joint's score can depend slightly on the other joint's pair.
+* **One joint at a time:** the hip is searched first, then the knee. The joint not being
+  searched holds 8 V and 200 deg/s², and both legs use the same settings. The right joints are
+  scored. `--schedule lockstep` evaluates the next hip pair and the next knee pair in the same
+  trial, which halves the time. The hip and knee are coupled in Gazebo, though, so a joint's
+  score then depends on the other joint's pair as well.
+* **Score cap:** low gains cannot hold the leg against gravity and give scores of 100 or more.
+  These few trials would inflate the GP's standardized scale, so no untested node would ever look
+  safe. The Gazebo backend therefore fits scores above 3 as 3 (`--score-cap`). Pass and fail
+  still use the measured score. On the identified models the capped search returns the same
+  Table 5 intervals with 142 and 84 trials. The model backend uses no cap by default, so it
+  reproduces the original evaluation order exactly.
 * **Error limits:** set E0 with `--e0-hip` and `--e0-knee` (deg). Without them, one calibration
   trial at 8 V and 200 deg/s² sets E0 to the paper's ratio between E0 and the RMSE at that pair:
   3.53× at the hip and 2.46× at the knee. The tolerance is therefore the same relative to the
   best fixed pair as in the paper.
 * **`--evaluate`:** after the search, runs the evaluation trials (seed 7, evaluation loads) for
   the least-error fixed pair, gain scheduling alone, thickness scheduling alone and DFSM, all
-  with the selected ranges.
+  with the selected ranges. `--evaluate-ranges FILE.yaml` runs only these trials, for saved
+  ranges.
 * **Output:** `dfsm_ranges_gazebo.yaml` (controller parameters `ranges_hip` and `ranges_knee`) and
   `dfsm_ranges_gazebo.json` (E0, evaluation order and scores, evaluation metrics).
 
-An unthrottled headless run takes about 4 s of wall time per 22 s trial on a laptop-class CPU.
-The whole search takes roughly 10 to 20 minutes.
+On a 4-core cloud VM, an unthrottled headless run took about 4 s of wall time per 22 s trial.
+The two searches (280 trials) took about 25 minutes.
 
 ### Example result
 
-`docs/dfsm_gazebo_example.md` holds the ranges and evaluation metrics from one Gazebo search
-(seed 1 training, seed 7 evaluation).
+[`docs/dfsm_gazebo_example.md`](../docs/dfsm_gazebo_example.md) has the result of one Gazebo
+search, which is also the default in `config/dfsm_controllers.yaml`:
+
+* **Selected ranges:** hip 5.375–8 V and 200–525 deg/s² (162 trials), knee 4.625–7.25 V and
+  200–375 deg/s² (117 trials).
+* **Evaluation (seed 7):** compared with the least-error fixed pair, DFSM reduced voltage
+  variation by 39 % at the hip and 38 % at the knee, with RMSE 22 % and 11 % higher. This is the
+  same trade-off the paper reports.
 
 ## Limitations
 

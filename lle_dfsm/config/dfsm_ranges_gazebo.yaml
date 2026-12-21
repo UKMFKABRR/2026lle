@@ -1,0 +1,6 @@
+# Ranges selected by the Bayesian search on Gazebo trials (docs/dfsm_gazebo_example.md).
+# Use with: ros2 launch lle_dfsm dfsm_sim.launch.py ranges:=$(ros2 pkg prefix --share lle_dfsm)/config/dfsm_ranges_gazebo.yaml
+dfsm_controller:
+  ros__parameters:
+    ranges_hip: [5.375, 8.0, 200.0, 525.0]
+    ranges_knee: [4.625, 7.25, 200.0, 375.0]

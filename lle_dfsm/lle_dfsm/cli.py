@@ -69,6 +69,17 @@ def run_gazebo(args):
     try:
         node.wait_for_controller()
         names = {'hip': 'j_hip_r', 'knee': 'j_knee_r'}
+        if args.evaluate_ranges:
+            # Evaluate saved ranges; the fixed comparator is the (k_max, phi_min) corner.
+            cfg = yaml.safe_load(Path(args.evaluate_ranges).read_text())
+            params = cfg.get('dfsm_controller', {}).get('ros__parameters', cfg)
+            ranges = {j: params[f'ranges_{j}'] for j in ('hip', 'knee')}
+            best = {j: (ranges[j][1], ranges[j][2]) for j in ('hip', 'knee')}
+            rows = evaluate_gazebo(node, names, ranges, best)
+            out = Path(args.output_dir) / 'dfsm_evaluation_gazebo.json'
+            out.write_text(json.dumps(dict(ranges=ranges, fixed=best, evaluation=rows), indent=2))
+            print(f'wrote {out}')
+            return
         corner = (float(P.GAINS[-1]), float(P.LAYERS[0]))
         e0 = dict(args.e0)
         if not all(e0[j] for j in ('hip', 'knee')):
@@ -112,10 +123,13 @@ def run_gazebo(args):
                        trials=s.trials()) for j, s in searches.items()}
         for j, s in searches.items():
             print(f'{j}: {len(s.order)} trials ({s.stopping_reason}), ranges {ranges[j]}, best {s.best()}')
+        for j, s in searches.items():
+            log[j]['best'] = s.best()
+        _write(Path(args.output_dir), 'dfsm_ranges_gazebo', ranges, log)
         if args.evaluate and all(ranges.get(j) for j in ('hip', 'knee')):
             best = {j: searches[j].best()[:2] for j in ('hip', 'knee')}
             log['evaluation'] = evaluate_gazebo(node, names, ranges, best)
-        _write(Path(args.output_dir), 'dfsm_ranges_gazebo', ranges, log)
+            _write(Path(args.output_dir), 'dfsm_ranges_gazebo', ranges, log)
     finally:
         node.destroy_node()
         rclpy.shutdown()
@@ -163,6 +177,8 @@ def main(argv=None):
     parser.add_argument('--exhaustive', action='store_true', help='model backend: verify on all 551 pairs')
     parser.add_argument('--evaluate', action='store_true', help='gazebo backend: evaluation trials after the search')
     parser.add_argument('--controller', default='dfsm_controller')
+    parser.add_argument('--evaluate-ranges', metavar='YAML',
+                        help='gazebo: only run the evaluation trials for saved ranges')
     parser.add_argument('--schedule', choices=['sequential', 'lockstep'], default='sequential',
                         help='gazebo: search one joint at a time (default) or both in each trial')
     parser.add_argument('--score-cap', type=float,

@@ -1,0 +1,1767 @@
+{
+ "note": "Gazebo Fortress search with lle_dfsm defaults (sequential schedule, score cap 3, seed 1 training loads); scores are 3 decimals as printed during the run.",
+ "e0": {
+  "hip": 0.11153,
+  "knee": 0.1448
+ },
+ "ranges": {
+  "hip": [
+   5.375,
+   8.0,
+   200.0,
+   525.0
+  ],
+  "knee": [
+   4.625,
+   7.25,
+   200.0,
+   375.0
+  ]
+ },
+ "trials": {
+  "hip": [
+   {
+    "order": 1,
+    "gain": 1.25,
+    "layer": 200.0,
+    "score": 16.799
+   },
+   {
+    "order": 2,
+    "gain": 1.25,
+    "layer": 900.0,
+    "score": 20.562
+   },
+   {
+    "order": 3,
+    "gain": 8.0,
+    "layer": 200.0,
+    "score": 0.284
+   },
+   {
+    "order": 4,
+    "gain": 8.0,
+    "layer": 900.0,
+    "score": 1.14
+   },
+   {
+    "order": 5,
+    "gain": 4.625,
+    "layer": 550.0,
+    "score": 1.213
+   },
+   {
+    "order": 6,
+    "gain": 7.625,
+    "layer": 400.0,
+    "score": 0.55
+   },
+   {
+    "order": 7,
+    "gain": 5.75,
+    "layer": 250.0,
+    "score": 0.462
+   },
+   {
+    "order": 8,
+    "gain": 8.0,
+    "layer": 625.0,
+    "score": 0.802
+   },
+   {
+    "order": 9,
+    "gain": 5.75,
+    "layer": 800.0,
+    "score": 1.403
+   },
+   {
+    "order": 10,
+    "gain": 4.625,
+    "layer": 350.0,
+    "score": 0.778
+   },
+   {
+    "order": 11,
+    "gain": 4.25,
+    "layer": 200.0,
+    "score": 0.498
+   },
+   {
+    "order": 12,
+    "gain": 6.125,
+    "layer": 550.0,
+    "score": 0.917
+   },
+   {
+    "order": 13,
+    "gain": 2.0,
+    "layer": 550.0,
+    "score": 3.511
+   },
+   {
+    "order": 14,
+    "gain": 7.625,
+    "layer": 750.0,
+    "score": 1.001
+   },
+   {
+    "order": 15,
+    "gain": 4.25,
+    "layer": 900.0,
+    "score": 2.118
+   },
+   {
+    "order": 16,
+    "gain": 6.5,
+    "layer": 675.0,
+    "score": 1.055
+   },
+   {
+    "order": 17,
+    "gain": 3.5,
+    "layer": 275.0,
+    "score": 0.807
+   },
+   {
+    "order": 18,
+    "gain": 6.875,
+    "layer": 900.0,
+    "score": 1.322
+   },
+   {
+    "order": 19,
+    "gain": 5.375,
+    "layer": 450.0,
+    "score": 0.857
+   },
+   {
+    "order": 20,
+    "gain": 3.125,
+    "layer": 200.0,
+    "score": 0.666
+   },
+   {
+    "order": 21,
+    "gain": 5.375,
+    "layer": 650.0,
+    "score": 1.224
+   },
+   {
+    "order": 22,
+    "gain": 4.25,
+    "layer": 425.0,
+    "score": 1.017
+   },
+   {
+    "order": 23,
+    "gain": 8.0,
+    "layer": 500.0,
+    "score": 0.649
+   },
+   {
+    "order": 24,
+    "gain": 8.0,
+    "layer": 800.0,
+    "score": 1.017
+   },
+   {
+    "order": 25,
+    "gain": 6.5,
+    "layer": 450.0,
+    "score": 0.715
+   },
+   {
+    "order": 26,
+    "gain": 3.875,
+    "layer": 350.0,
+    "score": 0.922
+   },
+   {
+    "order": 27,
+    "gain": 6.875,
+    "layer": 600.0,
+    "score": 0.892
+   },
+   {
+    "order": 28,
+    "gain": 5.375,
+    "layer": 550.0,
+    "score": 1.04
+   },
+   {
+    "order": 29,
+    "gain": 3.125,
+    "layer": 275.0,
+    "score": 0.9
+   },
+   {
+    "order": 30,
+    "gain": 6.875,
+    "layer": 775.0,
+    "score": 1.143
+   },
+   {
+    "order": 31,
+    "gain": 2.75,
+    "layer": 200.0,
+    "score": 0.754
+   },
+   {
+    "order": 32,
+    "gain": 7.25,
+    "layer": 700.0,
+    "score": 0.984
+   },
+   {
+    "order": 33,
+    "gain": 6.125,
+    "layer": 600.0,
+    "score": 0.997
+   },
+   {
+    "order": 34,
+    "gain": 5.0,
+    "layer": 500.0,
+    "score": 1.017
+   },
+   {
+    "order": 35,
+    "gain": 8.0,
+    "layer": 725.0,
+    "score": 0.925
+   },
+   {
+    "order": 36,
+    "gain": 3.5,
+    "layer": 350.0,
+    "score": 1.017
+   },
+   {
+    "order": 37,
+    "gain": 4.625,
+    "layer": 450.0,
+    "score": 0.991
+   },
+   {
+    "order": 38,
+    "gain": 2.75,
+    "layer": 275.0,
+    "score": 1.02
+   },
+   {
+    "order": 39,
+    "gain": 6.875,
+    "layer": 675.0,
+    "score": 1.0
+   },
+   {
+    "order": 40,
+    "gain": 7.625,
+    "layer": 825.0,
+    "score": 1.098
+   },
+   {
+    "order": 41,
+    "gain": 5.75,
+    "layer": 575.0,
+    "score": 1.017
+   },
+   {
+    "order": 42,
+    "gain": 3.125,
+    "layer": 300.0,
+    "score": 0.978
+   },
+   {
+    "order": 43,
+    "gain": 3.875,
+    "layer": 375.0,
+    "score": 0.986
+   },
+   {
+    "order": 44,
+    "gain": 6.5,
+    "layer": 625.0,
+    "score": 0.98
+   },
+   {
+    "order": 45,
+    "gain": 5.375,
+    "layer": 525.0,
+    "score": 0.995
+   },
+   {
+    "order": 46,
+    "gain": 8.0,
+    "layer": 775.0,
+    "score": 0.987
+   },
+   {
+    "order": 47,
+    "gain": 7.25,
+    "layer": 725.0,
+    "score": 1.017
+   },
+   {
+    "order": 48,
+    "gain": 2.375,
+    "layer": 200.0,
+    "score": 0.884
+   },
+   {
+    "order": 49,
+    "gain": 2.375,
+    "layer": 225.0,
+    "score": 0.985
+   },
+   {
+    "order": 50,
+    "gain": 6.875,
+    "layer": 700.0,
+    "score": 1.035
+   },
+   {
+    "order": 51,
+    "gain": 5.75,
+    "layer": 550.0,
+    "score": 0.975
+   },
+   {
+    "order": 52,
+    "gain": 4.25,
+    "layer": 400.0,
+    "score": 0.96
+   },
+   {
+    "order": 53,
+    "gain": 6.125,
+    "layer": 625.0,
+    "score": 1.038
+   },
+   {
+    "order": 54,
+    "gain": 5.0,
+    "layer": 475.0,
+    "score": 0.968
+   },
+   {
+    "order": 55,
+    "gain": 7.625,
+    "layer": 775.0,
+    "score": 1.034
+   },
+   {
+    "order": 56,
+    "gain": 4.625,
+    "layer": 475.0,
+    "score": 1.044
+   },
+   {
+    "order": 57,
+    "gain": 6.5,
+    "layer": 650.0,
+    "score": 1.017
+   },
+   {
+    "order": 58,
+    "gain": 6.5,
+    "layer": 375.0,
+    "score": 0.601
+   },
+   {
+    "order": 59,
+    "gain": 6.875,
+    "layer": 375.0,
+    "score": 0.571
+   },
+   {
+    "order": 60,
+    "gain": 6.5,
+    "layer": 350.0,
+    "score": 0.564
+   },
+   {
+    "order": 61,
+    "gain": 6.875,
+    "layer": 350.0,
+    "score": 0.535
+   },
+   {
+    "order": 62,
+    "gain": 6.5,
+    "layer": 400.0,
+    "score": 0.639
+   },
+   {
+    "order": 63,
+    "gain": 6.875,
+    "layer": 400.0,
+    "score": 0.606
+   },
+   {
+    "order": 64,
+    "gain": 6.5,
+    "layer": 325.0,
+    "score": 0.526
+   },
+   {
+    "order": 65,
+    "gain": 6.875,
+    "layer": 325.0,
+    "score": 0.499
+   },
+   {
+    "order": 66,
+    "gain": 7.25,
+    "layer": 375.0,
+    "score": 0.543
+   },
+   {
+    "order": 67,
+    "gain": 7.25,
+    "layer": 350.0,
+    "score": 0.509
+   },
+   {
+    "order": 68,
+    "gain": 6.125,
+    "layer": 375.0,
+    "score": 0.636
+   },
+   {
+    "order": 69,
+    "gain": 6.125,
+    "layer": 350.0,
+    "score": 0.596
+   },
+   {
+    "order": 70,
+    "gain": 6.5,
+    "layer": 300.0,
+    "score": 0.488
+   },
+   {
+    "order": 71,
+    "gain": 6.5,
+    "layer": 425.0,
+    "score": 0.677
+   },
+   {
+    "order": 72,
+    "gain": 6.875,
+    "layer": 300.0,
+    "score": 0.464
+   },
+   {
+    "order": 73,
+    "gain": 6.875,
+    "layer": 425.0,
+    "score": 0.642
+   },
+   {
+    "order": 74,
+    "gain": 7.25,
+    "layer": 400.0,
+    "score": 0.577
+   },
+   {
+    "order": 75,
+    "gain": 7.25,
+    "layer": 325.0,
+    "score": 0.476
+   },
+   {
+    "order": 76,
+    "gain": 6.125,
+    "layer": 400.0,
+    "score": 0.676
+   },
+   {
+    "order": 77,
+    "gain": 6.125,
+    "layer": 325.0,
+    "score": 0.556
+   },
+   {
+    "order": 78,
+    "gain": 7.25,
+    "layer": 300.0,
+    "score": 0.442
+   },
+   {
+    "order": 79,
+    "gain": 7.25,
+    "layer": 425.0,
+    "score": 0.611
+   },
+   {
+    "order": 80,
+    "gain": 6.125,
+    "layer": 300.0,
+    "score": 0.516
+   },
+   {
+    "order": 81,
+    "gain": 6.125,
+    "layer": 425.0,
+    "score": 0.716
+   },
+   {
+    "order": 82,
+    "gain": 6.5,
+    "layer": 275.0,
+    "score": 0.451
+   },
+   {
+    "order": 83,
+    "gain": 6.875,
+    "layer": 275.0,
+    "score": 0.428
+   },
+   {
+    "order": 84,
+    "gain": 6.875,
+    "layer": 450.0,
+    "score": 0.678
+   },
+   {
+    "order": 85,
+    "gain": 7.625,
+    "layer": 350.0,
+    "score": 0.486
+   },
+   {
+    "order": 86,
+    "gain": 7.625,
+    "layer": 375.0,
+    "score": 0.518
+   },
+   {
+    "order": 87,
+    "gain": 5.75,
+    "layer": 350.0,
+    "score": 0.633
+   },
+   {
+    "order": 88,
+    "gain": 5.75,
+    "layer": 375.0,
+    "score": 0.675
+   },
+   {
+    "order": 89,
+    "gain": 7.625,
+    "layer": 325.0,
+    "score": 0.454
+   },
+   {
+    "order": 90,
+    "gain": 5.75,
+    "layer": 400.0,
+    "score": 0.718
+   },
+   {
+    "order": 91,
+    "gain": 5.75,
+    "layer": 325.0,
+    "score": 0.59
+   },
+   {
+    "order": 92,
+    "gain": 7.25,
+    "layer": 275.0,
+    "score": 0.408
+   },
+   {
+    "order": 93,
+    "gain": 7.25,
+    "layer": 450.0,
+    "score": 0.644
+   },
+   {
+    "order": 94,
+    "gain": 6.125,
+    "layer": 275.0,
+    "score": 0.476
+   },
+   {
+    "order": 95,
+    "gain": 6.125,
+    "layer": 450.0,
+    "score": 0.756
+   },
+   {
+    "order": 96,
+    "gain": 6.5,
+    "layer": 475.0,
+    "score": 0.753
+   },
+   {
+    "order": 97,
+    "gain": 6.875,
+    "layer": 475.0,
+    "score": 0.713
+   },
+   {
+    "order": 98,
+    "gain": 6.5,
+    "layer": 250.0,
+    "score": 0.413
+   },
+   {
+    "order": 99,
+    "gain": 6.875,
+    "layer": 250.0,
+    "score": 0.393
+   },
+   {
+    "order": 100,
+    "gain": 7.625,
+    "layer": 300.0,
+    "score": 0.422
+   },
+   {
+    "order": 101,
+    "gain": 7.625,
+    "layer": 425.0,
+    "score": 0.582
+   },
+   {
+    "order": 102,
+    "gain": 5.75,
+    "layer": 300.0,
+    "score": 0.547
+   },
+   {
+    "order": 103,
+    "gain": 5.75,
+    "layer": 425.0,
+    "score": 0.761
+   },
+   {
+    "order": 104,
+    "gain": 7.25,
+    "layer": 475.0,
+    "score": 0.678
+   },
+   {
+    "order": 105,
+    "gain": 7.25,
+    "layer": 250.0,
+    "score": 0.375
+   },
+   {
+    "order": 106,
+    "gain": 6.125,
+    "layer": 475.0,
+    "score": 0.797
+   },
+   {
+    "order": 107,
+    "gain": 6.125,
+    "layer": 250.0,
+    "score": 0.436
+   },
+   {
+    "order": 108,
+    "gain": 7.625,
+    "layer": 275.0,
+    "score": 0.39
+   },
+   {
+    "order": 109,
+    "gain": 7.625,
+    "layer": 450.0,
+    "score": 0.614
+   },
+   {
+    "order": 110,
+    "gain": 5.75,
+    "layer": 275.0,
+    "score": 0.505
+   },
+   {
+    "order": 111,
+    "gain": 5.75,
+    "layer": 450.0,
+    "score": 0.804
+   },
+   {
+    "order": 112,
+    "gain": 5.375,
+    "layer": 375.0,
+    "score": 0.72
+   },
+   {
+    "order": 113,
+    "gain": 8.0,
+    "layer": 375.0,
+    "score": 0.496
+   },
+   {
+    "order": 114,
+    "gain": 5.375,
+    "layer": 350.0,
+    "score": 0.674
+   },
+   {
+    "order": 115,
+    "gain": 8.0,
+    "layer": 350.0,
+    "score": 0.465
+   },
+   {
+    "order": 116,
+    "gain": 6.5,
+    "layer": 500.0,
+    "score": 0.79
+   },
+   {
+    "order": 117,
+    "gain": 6.875,
+    "layer": 500.0,
+    "score": 0.749
+   },
+   {
+    "order": 118,
+    "gain": 6.5,
+    "layer": 225.0,
+    "score": 0.376
+   },
+   {
+    "order": 119,
+    "gain": 6.875,
+    "layer": 225.0,
+    "score": 0.358
+   },
+   {
+    "order": 120,
+    "gain": 5.375,
+    "layer": 325.0,
+    "score": 0.629
+   },
+   {
+    "order": 121,
+    "gain": 5.375,
+    "layer": 400.0,
+    "score": 0.766
+   },
+   {
+    "order": 122,
+    "gain": 8.0,
+    "layer": 325.0,
+    "score": 0.435
+   },
+   {
+    "order": 123,
+    "gain": 8.0,
+    "layer": 400.0,
+    "score": 0.526
+   },
+   {
+    "order": 124,
+    "gain": 7.625,
+    "layer": 475.0,
+    "score": 0.647
+   },
+   {
+    "order": 125,
+    "gain": 7.625,
+    "layer": 250.0,
+    "score": 0.358
+   },
+   {
+    "order": 126,
+    "gain": 5.75,
+    "layer": 475.0,
+    "score": 0.846
+   },
+   {
+    "order": 127,
+    "gain": 7.25,
+    "layer": 500.0,
+    "score": 0.712
+   },
+   {
+    "order": 128,
+    "gain": 6.125,
+    "layer": 500.0,
+    "score": 0.837
+   },
+   {
+    "order": 129,
+    "gain": 7.25,
+    "layer": 225.0,
+    "score": 0.341
+   },
+   {
+    "order": 130,
+    "gain": 6.125,
+    "layer": 225.0,
+    "score": 0.397
+   },
+   {
+    "order": 131,
+    "gain": 5.375,
+    "layer": 300.0,
+    "score": 0.583
+   },
+   {
+    "order": 132,
+    "gain": 5.375,
+    "layer": 425.0,
+    "score": 0.811
+   },
+   {
+    "order": 133,
+    "gain": 8.0,
+    "layer": 300.0,
+    "score": 0.404
+   },
+   {
+    "order": 134,
+    "gain": 8.0,
+    "layer": 425.0,
+    "score": 0.557
+   },
+   {
+    "order": 135,
+    "gain": 5.375,
+    "layer": 275.0,
+    "score": 0.537
+   },
+   {
+    "order": 136,
+    "gain": 8.0,
+    "layer": 275.0,
+    "score": 0.374
+   },
+   {
+    "order": 137,
+    "gain": 8.0,
+    "layer": 450.0,
+    "score": 0.587
+   },
+   {
+    "order": 138,
+    "gain": 6.5,
+    "layer": 200.0,
+    "score": 0.339
+   },
+   {
+    "order": 139,
+    "gain": 6.5,
+    "layer": 525.0,
+    "score": 0.828
+   },
+   {
+    "order": 140,
+    "gain": 6.875,
+    "layer": 200.0,
+    "score": 0.323
+   },
+   {
+    "order": 141,
+    "gain": 6.875,
+    "layer": 525.0,
+    "score": 0.785
+   },
+   {
+    "order": 142,
+    "gain": 7.625,
+    "layer": 500.0,
+    "score": 0.679
+   },
+   {
+    "order": 143,
+    "gain": 7.625,
+    "layer": 225.0,
+    "score": 0.327
+   },
+   {
+    "order": 144,
+    "gain": 5.75,
+    "layer": 500.0,
+    "score": 0.889
+   },
+   {
+    "order": 145,
+    "gain": 5.75,
+    "layer": 225.0,
+    "score": 0.42
+   },
+   {
+    "order": 146,
+    "gain": 7.25,
+    "layer": 200.0,
+    "score": 0.308
+   },
+   {
+    "order": 147,
+    "gain": 7.25,
+    "layer": 525.0,
+    "score": 0.746
+   },
+   {
+    "order": 148,
+    "gain": 6.125,
+    "layer": 200.0,
+    "score": 0.357
+   },
+   {
+    "order": 149,
+    "gain": 6.125,
+    "layer": 525.0,
+    "score": 0.877
+   },
+   {
+    "order": 150,
+    "gain": 5.375,
+    "layer": 250.0,
+    "score": 0.492
+   },
+   {
+    "order": 151,
+    "gain": 5.375,
+    "layer": 475.0,
+    "score": 0.903
+   },
+   {
+    "order": 152,
+    "gain": 8.0,
+    "layer": 250.0,
+    "score": 0.343
+   },
+   {
+    "order": 153,
+    "gain": 8.0,
+    "layer": 475.0,
+    "score": 0.618
+   },
+   {
+    "order": 154,
+    "gain": 7.625,
+    "layer": 200.0,
+    "score": 0.295
+   },
+   {
+    "order": 155,
+    "gain": 7.625,
+    "layer": 525.0,
+    "score": 0.711
+   },
+   {
+    "order": 156,
+    "gain": 5.75,
+    "layer": 200.0,
+    "score": 0.378
+   },
+   {
+    "order": 157,
+    "gain": 5.75,
+    "layer": 525.0,
+    "score": 0.932
+   },
+   {
+    "order": 158,
+    "gain": 5.375,
+    "layer": 500.0,
+    "score": 0.949
+   },
+   {
+    "order": 159,
+    "gain": 5.375,
+    "layer": 225.0,
+    "score": 0.447
+   },
+   {
+    "order": 160,
+    "gain": 8.0,
+    "layer": 225.0,
+    "score": 0.313
+   },
+   {
+    "order": 161,
+    "gain": 5.375,
+    "layer": 200.0,
+    "score": 0.401
+   },
+   {
+    "order": 162,
+    "gain": 8.0,
+    "layer": 525.0,
+    "score": 0.679
+   }
+  ],
+  "knee": [
+   {
+    "order": 1,
+    "gain": 1.25,
+    "layer": 200.0,
+    "score": 53.253
+   },
+   {
+    "order": 2,
+    "gain": 1.25,
+    "layer": 900.0,
+    "score": 56.27
+   },
+   {
+    "order": 3,
+    "gain": 8.0,
+    "layer": 200.0,
+    "score": 8.863
+   },
+   {
+    "order": 4,
+    "gain": 8.0,
+    "layer": 900.0,
+    "score": 1.346
+   },
+   {
+    "order": 5,
+    "gain": 4.625,
+    "layer": 550.0,
+    "score": 1.417
+   },
+   {
+    "order": 6,
+    "gain": 6.5,
+    "layer": 725.0,
+    "score": 1.335
+   },
+   {
+    "order": 7,
+    "gain": 6.125,
+    "layer": 900.0,
+    "score": 1.729
+   },
+   {
+    "order": 8,
+    "gain": 8.0,
+    "layer": 700.0,
+    "score": 1.068
+   },
+   {
+    "order": 9,
+    "gain": 6.875,
+    "layer": 550.0,
+    "score": 0.984
+   },
+   {
+    "order": 10,
+    "gain": 8.0,
+    "layer": 550.0,
+    "score": 0.86
+   },
+   {
+    "order": 11,
+    "gain": 5.375,
+    "layer": 375.0,
+    "score": 0.872
+   },
+   {
+    "order": 12,
+    "gain": 4.625,
+    "layer": 250.0,
+    "score": 0.706
+   },
+   {
+    "order": 13,
+    "gain": 3.875,
+    "layer": 350.0,
+    "score": 1.104
+   },
+   {
+    "order": 14,
+    "gain": 5.375,
+    "layer": 200.0,
+    "score": 0.53
+   },
+   {
+    "order": 15,
+    "gain": 6.125,
+    "layer": 275.0,
+    "score": 0.6
+   },
+   {
+    "order": 16,
+    "gain": 6.875,
+    "layer": 400.0,
+    "score": 0.743
+   },
+   {
+    "order": 17,
+    "gain": 2.0,
+    "layer": 550.0,
+    "score": 12.104
+   },
+   {
+    "order": 18,
+    "gain": 3.875,
+    "layer": 200.0,
+    "score": 0.702
+   },
+   {
+    "order": 19,
+    "gain": 8.0,
+    "layer": 450.0,
+    "score": 0.722
+   },
+   {
+    "order": 20,
+    "gain": 5.75,
+    "layer": 475.0,
+    "score": 1.013
+   },
+   {
+    "order": 21,
+    "gain": 4.625,
+    "layer": 775.0,
+    "score": 1.959
+   },
+   {
+    "order": 22,
+    "gain": 3.5,
+    "layer": 250.0,
+    "score": 0.915
+   },
+   {
+    "order": 23,
+    "gain": 6.5,
+    "layer": 200.0,
+    "score": 0.461
+   },
+   {
+    "order": 24,
+    "gain": 6.875,
+    "layer": 275.0,
+    "score": 0.547
+   },
+   {
+    "order": 25,
+    "gain": 7.625,
+    "layer": 350.0,
+    "score": 0.609
+   },
+   {
+    "order": 26,
+    "gain": 7.25,
+    "layer": 625.0,
+    "score": 1.053
+   },
+   {
+    "order": 27,
+    "gain": 5.75,
+    "layer": 600.0,
+    "score": 1.255
+   },
+   {
+    "order": 28,
+    "gain": 4.625,
+    "layer": 400.0,
+    "score": 1.057
+   },
+   {
+    "order": 29,
+    "gain": 8.0,
+    "layer": 800.0,
+    "score": 1.206
+   },
+   {
+    "order": 30,
+    "gain": 3.125,
+    "layer": 200.0,
+    "score": 0.876
+   },
+   {
+    "order": 31,
+    "gain": 6.5,
+    "layer": 475.0,
+    "score": 0.908
+   },
+   {
+    "order": 32,
+    "gain": 8.0,
+    "layer": 625.0,
+    "score": 0.964
+   },
+   {
+    "order": 33,
+    "gain": 7.625,
+    "layer": 300.0,
+    "score": 0.539
+   },
+   {
+    "order": 34,
+    "gain": 4.25,
+    "layer": 350.0,
+    "score": 1.013
+   },
+   {
+    "order": 35,
+    "gain": 5.375,
+    "layer": 450.0,
+    "score": 1.026
+   },
+   {
+    "order": 36,
+    "gain": 8.0,
+    "layer": 300.0,
+    "score": 0.519
+   },
+   {
+    "order": 37,
+    "gain": 7.25,
+    "layer": 500.0,
+    "score": 0.862
+   },
+   {
+    "order": 38,
+    "gain": 6.5,
+    "layer": 525.0,
+    "score": 0.993
+   },
+   {
+    "order": 39,
+    "gain": 7.25,
+    "layer": 750.0,
+    "score": 1.245
+   },
+   {
+    "order": 40,
+    "gain": 3.875,
+    "layer": 300.0,
+    "score": 0.964
+   },
+   {
+    "order": 41,
+    "gain": 3.125,
+    "layer": 250.0,
+    "score": 1.03
+   },
+   {
+    "order": 42,
+    "gain": 6.875,
+    "layer": 200.0,
+    "score": 0.445
+   },
+   {
+    "order": 43,
+    "gain": 7.25,
+    "layer": 200.0,
+    "score": 0.431
+   },
+   {
+    "order": 44,
+    "gain": 7.625,
+    "layer": 625.0,
+    "score": 1.006
+   },
+   {
+    "order": 45,
+    "gain": 7.25,
+    "layer": 575.0,
+    "score": 0.977
+   },
+   {
+    "order": 46,
+    "gain": 5.0,
+    "layer": 400.0,
+    "score": 0.985
+   },
+   {
+    "order": 47,
+    "gain": 6.125,
+    "layer": 500.0,
+    "score": 1.003
+   },
+   {
+    "order": 48,
+    "gain": 4.625,
+    "layer": 375.0,
+    "score": 0.998
+   },
+   {
+    "order": 49,
+    "gain": 6.5,
+    "layer": 600.0,
+    "score": 1.121
+   },
+   {
+    "order": 50,
+    "gain": 3.5,
+    "layer": 275.0,
+    "score": 0.988
+   },
+   {
+    "order": 51,
+    "gain": 8.0,
+    "layer": 650.0,
+    "score": 0.998
+   },
+   {
+    "order": 52,
+    "gain": 8.0,
+    "layer": 275.0,
+    "score": 0.486
+   },
+   {
+    "order": 53,
+    "gain": 6.125,
+    "layer": 400.0,
+    "score": 0.822
+   },
+   {
+    "order": 54,
+    "gain": 5.375,
+    "layer": 425.0,
+    "score": 0.974
+   },
+   {
+    "order": 55,
+    "gain": 7.625,
+    "layer": 675.0,
+    "score": 1.079
+   },
+   {
+    "order": 56,
+    "gain": 6.875,
+    "layer": 575.0,
+    "score": 1.025
+   },
+   {
+    "order": 57,
+    "gain": 7.25,
+    "layer": 600.0,
+    "score": 1.015
+   },
+   {
+    "order": 58,
+    "gain": 6.5,
+    "layer": 550.0,
+    "score": 1.036
+   },
+   {
+    "order": 59,
+    "gain": 5.75,
+    "layer": 450.0,
+    "score": 0.965
+   },
+   {
+    "order": 60,
+    "gain": 7.625,
+    "layer": 600.0,
+    "score": 0.97
+   },
+   {
+    "order": 61,
+    "gain": 5.0,
+    "layer": 425.0,
+    "score": 1.04
+   },
+   {
+    "order": 62,
+    "gain": 3.875,
+    "layer": 325.0,
+    "score": 1.034
+   },
+   {
+    "order": 63,
+    "gain": 5.75,
+    "layer": 300.0,
+    "score": 0.679
+   },
+   {
+    "order": 64,
+    "gain": 6.125,
+    "layer": 300.0,
+    "score": 0.644
+   },
+   {
+    "order": 65,
+    "gain": 5.75,
+    "layer": 275.0,
+    "score": 0.633
+   },
+   {
+    "order": 66,
+    "gain": 5.75,
+    "layer": 250.0,
+    "score": 0.587
+   },
+   {
+    "order": 67,
+    "gain": 5.75,
+    "layer": 325.0,
+    "score": 0.726
+   },
+   {
+    "order": 68,
+    "gain": 6.125,
+    "layer": 250.0,
+    "score": 0.558
+   },
+   {
+    "order": 69,
+    "gain": 6.125,
+    "layer": 325.0,
+    "score": 0.688
+   },
+   {
+    "order": 70,
+    "gain": 5.375,
+    "layer": 300.0,
+    "score": 0.719
+   },
+   {
+    "order": 71,
+    "gain": 5.375,
+    "layer": 275.0,
+    "score": 0.67
+   },
+   {
+    "order": 72,
+    "gain": 6.5,
+    "layer": 300.0,
+    "score": 0.613
+   },
+   {
+    "order": 73,
+    "gain": 6.5,
+    "layer": 275.0,
+    "score": 0.572
+   },
+   {
+    "order": 74,
+    "gain": 5.75,
+    "layer": 350.0,
+    "score": 0.773
+   },
+   {
+    "order": 75,
+    "gain": 6.125,
+    "layer": 350.0,
+    "score": 0.732
+   },
+   {
+    "order": 76,
+    "gain": 5.75,
+    "layer": 225.0,
+    "score": 0.543
+   },
+   {
+    "order": 77,
+    "gain": 6.125,
+    "layer": 225.0,
+    "score": 0.517
+   },
+   {
+    "order": 78,
+    "gain": 5.375,
+    "layer": 250.0,
+    "score": 0.621
+   },
+   {
+    "order": 79,
+    "gain": 5.375,
+    "layer": 325.0,
+    "score": 0.77
+   },
+   {
+    "order": 80,
+    "gain": 6.5,
+    "layer": 250.0,
+    "score": 0.532
+   },
+   {
+    "order": 81,
+    "gain": 6.5,
+    "layer": 325.0,
+    "score": 0.654
+   },
+   {
+    "order": 82,
+    "gain": 5.375,
+    "layer": 350.0,
+    "score": 0.82
+   },
+   {
+    "order": 83,
+    "gain": 5.375,
+    "layer": 225.0,
+    "score": 0.574
+   },
+   {
+    "order": 84,
+    "gain": 6.5,
+    "layer": 350.0,
+    "score": 0.696
+   },
+   {
+    "order": 85,
+    "gain": 6.5,
+    "layer": 225.0,
+    "score": 0.494
+   },
+   {
+    "order": 86,
+    "gain": 5.75,
+    "layer": 200.0,
+    "score": 0.503
+   },
+   {
+    "order": 87,
+    "gain": 5.75,
+    "layer": 375.0,
+    "score": 0.821
+   },
+   {
+    "order": 88,
+    "gain": 6.125,
+    "layer": 200.0,
+    "score": 0.48
+   },
+   {
+    "order": 89,
+    "gain": 6.125,
+    "layer": 375.0,
+    "score": 0.777
+   },
+   {
+    "order": 90,
+    "gain": 5.0,
+    "layer": 275.0,
+    "score": 0.712
+   },
+   {
+    "order": 91,
+    "gain": 5.0,
+    "layer": 300.0,
+    "score": 0.766
+   },
+   {
+    "order": 92,
+    "gain": 6.875,
+    "layer": 300.0,
+    "score": 0.585
+   },
+   {
+    "order": 93,
+    "gain": 5.0,
+    "layer": 250.0,
+    "score": 0.66
+   },
+   {
+    "order": 94,
+    "gain": 5.0,
+    "layer": 325.0,
+    "score": 0.82
+   },
+   {
+    "order": 95,
+    "gain": 6.875,
+    "layer": 250.0,
+    "score": 0.509
+   },
+   {
+    "order": 96,
+    "gain": 6.875,
+    "layer": 325.0,
+    "score": 0.625
+   },
+   {
+    "order": 97,
+    "gain": 6.5,
+    "layer": 375.0,
+    "score": 0.738
+   },
+   {
+    "order": 98,
+    "gain": 5.0,
+    "layer": 350.0,
+    "score": 0.875
+   },
+   {
+    "order": 99,
+    "gain": 5.0,
+    "layer": 225.0,
+    "score": 0.609
+   },
+   {
+    "order": 100,
+    "gain": 6.875,
+    "layer": 225.0,
+    "score": 0.474
+   },
+   {
+    "order": 101,
+    "gain": 6.875,
+    "layer": 350.0,
+    "score": 0.664
+   },
+   {
+    "order": 102,
+    "gain": 5.0,
+    "layer": 200.0,
+    "score": 0.562
+   },
+   {
+    "order": 103,
+    "gain": 5.0,
+    "layer": 375.0,
+    "score": 0.93
+   },
+   {
+    "order": 104,
+    "gain": 6.875,
+    "layer": 375.0,
+    "score": 0.704
+   },
+   {
+    "order": 105,
+    "gain": 4.625,
+    "layer": 275.0,
+    "score": 0.763
+   },
+   {
+    "order": 106,
+    "gain": 4.625,
+    "layer": 300.0,
+    "score": 0.821
+   },
+   {
+    "order": 107,
+    "gain": 7.25,
+    "layer": 275.0,
+    "score": 0.524
+   },
+   {
+    "order": 108,
+    "gain": 7.25,
+    "layer": 300.0,
+    "score": 0.561
+   },
+   {
+    "order": 109,
+    "gain": 4.625,
+    "layer": 325.0,
+    "score": 0.879
+   },
+   {
+    "order": 110,
+    "gain": 7.25,
+    "layer": 250.0,
+    "score": 0.489
+   },
+   {
+    "order": 111,
+    "gain": 7.25,
+    "layer": 325.0,
+    "score": 0.598
+   },
+   {
+    "order": 112,
+    "gain": 4.625,
+    "layer": 225.0,
+    "score": 0.651
+   },
+   {
+    "order": 113,
+    "gain": 4.625,
+    "layer": 350.0,
+    "score": 0.938
+   },
+   {
+    "order": 114,
+    "gain": 7.25,
+    "layer": 225.0,
+    "score": 0.457
+   },
+   {
+    "order": 115,
+    "gain": 7.25,
+    "layer": 350.0,
+    "score": 0.635
+   },
+   {
+    "order": 116,
+    "gain": 4.625,
+    "layer": 200.0,
+    "score": 0.6
+   },
+   {
+    "order": 117,
+    "gain": 7.25,
+    "layer": 375.0,
+    "score": 0.673
+   }
+  ]
+ },
+ "evaluation": {
+  "fixed": {
+   "hip": {
+    "rmse_deg": 0.03511306076448938,
+    "tv_V_s": 2572.5465938488437,
+    "peak_error_deg": 0.09786075409106587,
+    "sat_pct": 0.0,
+    "outer_pct": 0.055
+   },
+   "knee": {
+    "rmse_deg": 0.07787498671237317,
+    "tv_V_s": 4506.350799856954,
+    "peak_error_deg": 0.2177435601185156,
+    "sat_pct": 0.0,
+    "outer_pct": 6.35
+   }
+  },
+  "gain": {
+   "hip": {
+    "rmse_deg": 0.03776573901156097,
+    "tv_V_s": 2157.073031062408,
+    "peak_error_deg": 0.10401375870729623,
+    "sat_pct": 0.0,
+    "outer_pct": 0.02
+   },
+   "knee": {
+    "rmse_deg": 0.08288103533818404,
+    "tv_V_s": 3646.5153346714187,
+    "peak_error_deg": 0.22932195527030252,
+    "sat_pct": 0.0,
+    "outer_pct": 4.425
+   }
+  },
+  "layer": {
+   "hip": {
+    "rmse_deg": 0.03993046164924631,
+    "tv_V_s": 1808.903175714131,
+    "peak_error_deg": 0.10928969991352488,
+    "sat_pct": 0.0,
+    "outer_pct": 0.0
+   },
+   "knee": {
+    "rmse_deg": 0.0807835188014058,
+    "tv_V_s": 3393.539932295817,
+    "peak_error_deg": 0.21864822094987169,
+    "sat_pct": 0.0,
+    "outer_pct": 2.26
+   }
+  },
+  "dual": {
+   "hip": {
+    "rmse_deg": 0.043045521406803615,
+    "tv_V_s": 1567.7312885298763,
+    "peak_error_deg": 0.11882017251679855,
+    "sat_pct": 0.0,
+    "outer_pct": 0.0
+   },
+   "knee": {
+    "rmse_deg": 0.08684931649684949,
+    "tv_V_s": 2798.479280023007,
+    "peak_error_deg": 0.23366855163007472,
+    "sat_pct": 0.0,
+    "outer_pct": 1.73
+   }
+  }
+ }
+}

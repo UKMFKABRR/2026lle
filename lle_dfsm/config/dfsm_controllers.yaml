@@ -54,10 +54,12 @@ dfsm_controller:
     # Gaussian noise on position, velocity, acceleration during trials with seed > 0.
     noise_std: [0.02, 0.5, 10.0]
 
-    # Output ranges [k_min, k_max, phi_min, phi_max]. Defaults are the paper's Table 5 (nominal
-    # model); replace them with the Gazebo search result (config/dfsm_ranges_gazebo.yaml).
-    ranges_hip: [4.625, 8.0, 200.0, 425.0]
-    ranges_knee: [5.75, 8.0, 200.0, 350.0]
+    # Output ranges [k_min, k_max, phi_min, phi_max] from the Bayesian search on Gazebo trials
+    # (docs/dfsm_gazebo_example.md). The paper's Table 5 values for its identified models are
+    # hip [4.625, 8, 200, 425] and knee [5.75, 8, 200, 350]. Rerun the search after changing
+    # the drive, the model or the URDF.
+    ranges_hip: [5.375, 8.0, 200.0, 525.0]
+    ranges_knee: [4.625, 7.25, 200.0, 375.0]
 
     # Settings outside trials: dual | gain | layer | fixed
     mode: dual
