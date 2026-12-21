@@ -1,0 +1,9 @@
+<library path="dfsm_controller">
+  <class name="lle_dfsm/DfsmController" type="lle_dfsm::DfsmController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      Dual fuzzy sliding-mode (DFSM) joint control with a current-mode drive model, gait
+      reference, measurement noise, load schedule and trial metrics for the Bayesian range search.
+    </description>
+  </class>
+</library>

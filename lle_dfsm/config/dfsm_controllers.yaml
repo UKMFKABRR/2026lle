@@ -1,0 +1,67 @@
+# ros2_control configuration for DFSM control of the LLE in Gazebo Fortress.
+# The controller manager runs at the 1 ms physics step, as in the paper (Delta = 0.001 s).
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    dfsm_controller:
+      type: lle_dfsm/DfsmController
+
+joint_state_broadcaster:
+  ros__parameters:
+    joints: [j_hip_r, j_knee_r, j_foot_r, j_hip_l, j_knee_l, j_foot_l]
+    interfaces: [position, velocity, effort]
+
+dfsm_controller:
+  ros__parameters:
+    # Hip and knee use DFSM; the ankles are held at 0 by a PD law.
+    joints: [j_hip_r, j_knee_r, j_hip_l, j_knee_l]
+    joint_types: [hip, knee, hip, knee]
+    # Paper angle (deg) = sign * joint angle. Hip flexion is +; knee flexion is - in both the
+    # paper (negated RKneeAngleZ) and the URDF (knee joint_sign -1 in lle/config/gait_params.yaml).
+    joint_signs: [1.0, 1.0, 1.0, 1.0]
+    phase_offsets: [0.0, 0.0, 0.5, 0.5]   # left leg half a cycle later
+    hold_joints: [j_foot_r, j_foot_l]
+    hold_kp: 20.0
+    hold_kd: 0.5
+
+    # Reference: WBDS01 comfortable walking, four-harmonic fit (paper Eq. 16), 2.5 s per cycle.
+    period: 2.5
+    startup_time: 3.0        # quintic blend from the initial pose into the gait
+    reference_hip: [21.512, 19.001, -3.136, -2.851, -1.094, -0.608, 1.993, -0.468, -0.123]
+    reference_knee: [-23.336, 1.033, 24.393, 17.376, -5.320, 2.236, -5.523, 2.016, -0.929]
+
+    # Current-mode drive: torque = torque_per_volt * u through a first-order lag
+    # (drive_bandwidth, rad/s). 12 V gives 6 N m at the hip and 3 N m at the knee.
+    torque_per_volt: [0.5, 0.25]        # [hip, knee], N m / V
+    drive_bandwidth: 100.0
+    voltage_limit: 12.0
+    # Model used by H in the control law, b / (a3 s^3 + a2 s^2 + a1 s + a0) in deg/V, from the
+    # drive and the URDF (joint-axis inertia with the leg extended, joint damping 0.05 N m s/rad,
+    # gravity stiffness about the hanging pose). Recompute with:
+    #   ros2 run lle_dfsm bo_range_search --print-model
+    model_hip: [28.648, 0.0011710, 0.11760, 0.067860, 1.7860]
+    model_knee: [14.324, 0.00023319, 0.023819, 0.054548, 0.45480]
+
+    # Sliding surface (p + 25)^2 and the fuzzy input filters (paper values).
+    lambda1: 625.0
+    lambda2: 50.0
+    fuzzy_filter_bandwidth: 50.0
+    acceleration_filter_bandwidth: 300.0   # Gazebo has no acceleration sensor
+    # Gaussian noise on position, velocity, acceleration during trials with seed > 0.
+    noise_std: [0.02, 0.5, 10.0]
+
+    # Output ranges [k_min, k_max, phi_min, phi_max]. Defaults are the paper's Table 5 (nominal
+    # model); replace them with the Gazebo search result (config/dfsm_ranges_gazebo.yaml).
+    ranges_hip: [4.625, 8.0, 200.0, 425.0]
+    ranges_knee: [5.75, 8.0, 200.0, 350.0]
+
+    # Settings outside trials: dual | gain | layer | fixed
+    mode: dual
+    fixed_gain: 8.0
+    fixed_layer: 200.0
+    trial_duration: 20.0
+    state_publish_decimation: 10
