@@ -29,11 +29,11 @@ ros2 launch lle_patient patient_sim.launch.py
 
 ## Bayesian-tuned dual fuzzy sliding-mode control (`lle_dfsm`)
 
-The package [`lle_dfsm`](lle_dfsm/README.md) runs the controller of the JDR paper *Bayesian range
-selection for dual fuzzy sliding-mode control of a lower-limb rehabilitation exoskeleton* on the
-hip and knee joints in Gazebo, at 1 kHz. It includes the paper's Bayesian search for the gain and
-boundary-layer ranges. The search can use the paper's identified joint models, where it reproduces
-Table 5, or Gazebo trials of the exoskeleton:
+The package [`lle_dfsm`](lle_dfsm/README.md) runs the controller of the Bayesian range
+selection for dual fuzzy sliding-mode control on the
+hip and knee joints in Gazebo, at 1 kHz. It includes the Bayesian search for the gain and
+boundary-layer ranges. The search can use identified joint models, where it reproduces
+Gazebo trials of the exoskeleton:
 
 ```bash
 ros2 launch lle_dfsm dfsm_sim.launch.py                               # DFSM walking in Gazebo
