@@ -1,0 +1,43 @@
+Figure 1. Offline range selection and online joint control
+
+In the upper panel a fixed pair of gain and thickness values is tested for 20 seconds. The normalized tracking error updates a Gaussian process. It guides the selection of new grid points until confirmation or the trial limit. Dashed lines carry the verified intervals into the lower panel. The reference and feedback define the error and sliding variable. Two Mamdani systems adjust the gain and the thickness. The control law combines nominal compensation and the bounded sliding term. Voltage is clipped before the load is added. The joint state is measured with noise and fed back at 1 ms intervals.
+
+Figure 2. Scaled fuzzy inputs at 10.25 seconds
+
+At the hip the four inputs are 0.456, 0.024, −1 and −0.058. At the knee they are −0.238, 0.027, −1 and −0.055. Each plot shows five triangles and highlights the active grades. The third row in each column reaches the lower input limit.
+
+Figure 3. Output centroids at 10.25 seconds
+
+The upper panels show a hip gain of 6.27 V and a knee gain of 6.56 V. The lower panels give layer thicknesses of 218.95 and 212.62 degrees per second squared. Shading indicates the aggregate grade and a dashed vertical line locates the centroid.
+
+Figure 4. Search over gain and layer thickness
+
+Two grids plot 19 gains against 29 layer thicknesses. Passing settings cluster toward high gains and thin layers. The hip rectangle contains 100 confirmed points between 4.625 and 8 V and 200 and 425 deg/s². The knee rectangle contains 49 between 5.75 and 8 V and 200 and 350 deg/s². Circles mark the 160 hip and 126 knee evaluations chosen by the search.
+
+Figure 5. Tracking error and voltage variation
+
+Two scatter plots compare root mean square tracking error in millidegrees with applied-voltage variation for 41 comfortable walking profiles replayed at 2.5 s per cycle. Small symbols represent individual profiles and large symbols mark means. On both joints the fixed pair selected for minimum training error has the lowest mean error and greatest voltage variation. The single schedulers give intermediate values. Dual scheduling produces lower mean error and slightly higher variation than the fixed pair matched for training variation.
+
+Figure 6. Change relative to a fixed controller matched on training variation
+
+Each of 41 comfortable gait profiles is represented once per joint at 2.5 seconds. Every profile had lower tracking error and greater voltage variation under dual scheduling. Hip error reductions ranged from 8.10 to 8.78% while variation increased by 0.87 to 3.70%. Knee error reductions ranged from 4.39 to 4.59% while variation increased by 0.07 to 2.21%. The axes use different scales.
+
+Figure 7. Hip error and clipping across three replay periods
+
+Lines connect each comfortable profile across 2, 2.5 and 3 second cycles with dual control. WBDS26 stands apart at 2 seconds. Its tracking RMSE reached 0.31631 degrees with clipping on 12.61% of samples. At 2.5 seconds those values were 0.02786 degrees and 0.815%. All profiles remain in the analysis.
+
+Figure 8. Tracking and error over 20 seconds
+
+The upper panels show eight cycles of fitted and simulated hip and knee motion. The reference and dual-controller angle curves almost coincide at this scale. The lower panels magnify signed tracking error. Dual scheduling generally gives larger excursions than the fixed setting selected for minimum training error. The shaded regions from 4 to 7 and 10 to 15 seconds indicate the step load and sinusoidal disturbance.
+
+Figure 9. Tracking the filtered synthetic reference
+
+The simulated hip angle rises toward 10 degrees and the knee angle falls toward minus 20 degrees over repeated cycles. Each dual-controller trace closely follows its filtered rectified reference. The signed errors become more negative for both controllers during the step load from 4 to 7 s. The dual controller has the larger excursions during this step. A second shaded region marks the 6 Hz disturbance from 10 to 15 s.
+
+Figure 10. Voltage near the load onset
+
+The upper plots show the fixed and dual applied voltages from 9.5 to 12 s on WBDS01. The two traces follow similar paths at both joints. Lower plots expand the 40 milliseconds before and after the sinusoidal load begins at 10 s. The dashed line marks the onset. Many short voltage excursions are larger with the fixed controller.
+
+Figure 11. Online gain and layer thickness
+
+During 20 s of tracking WBDS01, the input-side gain ranges from 4.92 to 7.20 V at the hip and 5.94 to 7.47 V at the knee. Layer thickness ranges from 218.72 to 405.77 degrees per second squared at the hip and 212.48 to 336.56 at the knee. All four series remain inside their dashed lower and upper bounds.
