@@ -27,6 +27,31 @@ window that plots **desired vs actual** joint trajectories during the Gazebo sim
 ros2 launch lle_patient patient_sim.launch.py
 ```
 
+## Gait-training rehabilitation centre with actors
+
+`rehab_center.launch.py` runs the same patient simulation in a rehabilitation-gym world
+(`lle_patient/worlds/rehab_center.sdf`). The patient in the LLE walks on a treadmill under a
+body-weight-support gantry, next to a feedback monitor and a therapist console. Gazebo `<actor>`s
+fill the room: a therapist talking at the console, a patient walking slowly through the parallel
+bars with a therapist guarding them, a therapist at the plinth, a patient waiting on a bench and a
+visitor walking between the door and the waiting area. `patient_sim.launch.py` and `lle_rig.sdf`
+are unchanged.
+
+```bash
+ros2 launch lle_patient rehab_center.launch.py
+ros2 launch lle_patient rehab_center.launch.py auto_start:=true plotter:=false
+./run_lle.sh rehab
+```
+
+![Rehab centre](docs/images/rehab_center_gazebo.png)
+
+It takes the same arguments as `patient_sim.launch.py`, plus `actor_media`. `spawn_z` defaults to
+0.25 m so the feet clear the treadmill belt. The actor animations (`walk.dae`, `stand.dae`,
+`talk_b.dae`, `sitting.dae`) are read from `actor_media`, which defaults to the Gazebo Classic media
+folder `/usr/share/gazebo-11/media/models` (package `gazebo-common`). If that folder is
+missing, every actor uses the Fuel walking actor (this needs internet on the first run).
+The props are visual only, so they never touch the exoskeleton, which is fixed to the world.
+
 ## Contents
 
 ```

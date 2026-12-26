@@ -4,6 +4,7 @@
 # Usage:
 #   ./run_lle.sh                 # patient simulation (lle_patient), 4 terminals
 #   ./run_lle.sh lle             # exoskeleton only (lle), 3 terminals
+#   ./run_lle.sh rehab           # patient in the rehab-centre world with actors, 4 terminals
 #   ./run_lle.sh patient headless:=true auto_start:=true   # extra launch args go to Terminal 1
 #
 # Pick the terminal program with TERM_APP=gnome-terminal | xterm | terminator | tmux
@@ -42,11 +43,14 @@ case "$MODE" in
   patient)
     LAUNCH_CMD="ros2 launch lle_patient patient_sim.launch.py lle_gui:=false plotter:=false $EXTRA_ARGS"
     ;;
+  rehab)
+    LAUNCH_CMD="ros2 launch lle_patient rehab_center.launch.py lle_gui:=false plotter:=false $EXTRA_ARGS"
+    ;;
   lle)
     LAUNCH_CMD="ros2 launch lle sim.launch.py lle_gui:=false $EXTRA_ARGS"
     ;;
   *)
-    echo "Unknown mode '$MODE'. Use 'patient' or 'lle'." >&2; exit 1
+    echo "Unknown mode '$MODE'. Use 'patient', 'rehab' or 'lle'." >&2; exit 1
     ;;
 esac
 
@@ -110,7 +114,7 @@ if [[ $? -eq 0 ]]; then echo " ready."; else echo " timed out; opening the other
 open_term "2 Gait GUI" "$GUI_CMD"
 
 # Terminal 3: desired vs actual plot (patient mode only)
-if [[ "$MODE" == "patient" ]]; then
+if [[ "$MODE" == "patient" || "$MODE" == "rehab" ]]; then
   open_term "3 Trajectory plot" "$PLOT_CMD"
 fi
 
