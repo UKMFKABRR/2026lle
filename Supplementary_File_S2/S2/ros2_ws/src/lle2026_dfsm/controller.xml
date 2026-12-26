@@ -1,0 +1,5 @@
+<library path="direct_dfsm">
+  <class name="lle2026_dfsm/Direct" type="lle2026_dfsm::Direct" base_class_type="controller_interface::ControllerInterface">
+    <description>Simulation-only DFSM with an effective current drive and online Gazebo feedback.</description>
+  </class>
+</library>

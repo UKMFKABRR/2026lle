@@ -1,0 +1,10 @@
+{
+  "hip": [4.625, 8.0, 200.0, 425.0],
+  "knee": [5.75, 8.0, 200.0, 350.0],
+  "metadata": {
+    "source": "WBDS01 comfortable training waveform, degree convention, seed 1",
+    "range_order": ["gain_min_v", "gain_max_v", "phi_min_deg_s2", "phi_max_deg_s2"],
+    "adaptive_trials": {"hip": 160, "knee": 126},
+    "grid_size_per_joint": 551
+  }
+}

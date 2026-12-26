@@ -1,0 +1,43 @@
+{
+  "profile": "mannequin",
+  "mode": "dual",
+  "camera": true,
+  "ranges": {
+    "hip": [
+      4.625,
+      8.0,
+      200.0,
+      425.0
+    ],
+    "knee": [
+      5.75,
+      8.0,
+      200.0,
+      350.0
+    ]
+  },
+  "actuator": {
+    "motor_Nm_per_A": 0.08,
+    "ratio": 60.0,
+    "efficiency": 0.85,
+    "lag_s": 0.015,
+    "current_cap_A": 12.0,
+    "voltage_cap_V": 12.0,
+    "rig": {
+      "hip_A_per_V": 0.05,
+      "knee_A_per_V": 0.0125
+    },
+    "mannequin": {
+      "hip_A_per_V": 1.0,
+      "knee_A_per_V": 0.25
+    }
+  },
+  "effort_limit_Nm": 150.0,
+  "model": "lle_patient",
+  "HZ": 1000,
+  "ramp_s": 2.5,
+  "scored_s": 20,
+  "ankles": "fixed at zero",
+  "feedback": "Gazebo position and velocity, backward velocity difference",
+  "upstream": "5c06bcadbe0b953e49e5a38ac0891307d6c12eb0"
+}

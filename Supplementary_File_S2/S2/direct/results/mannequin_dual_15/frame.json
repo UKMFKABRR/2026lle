@@ -1,0 +1,6 @@
+{
+  "sim_ns": 8250000000,
+  "scored_time_s": 4.136,
+  "topic": "/dfsm/frame",
+  "source": "Gazebo Fortress RGB sensor"
+}

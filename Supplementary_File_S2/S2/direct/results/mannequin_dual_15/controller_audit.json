@@ -1,0 +1,17 @@
+{
+  "joint_state_broadcaster": {
+    "type": "joint_state_broadcaster/JointStateBroadcaster",
+    "state": "active",
+    "claimed": []
+  },
+  "bayesian_dfsm": {
+    "type": "lle2026_dfsm/Direct",
+    "state": "active",
+    "claimed": [
+      "j_hip_r/effort",
+      "j_knee_r/effort",
+      "j_hip_l/effort",
+      "j_knee_l/effort"
+    ]
+  }
+}

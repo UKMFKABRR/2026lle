@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "source_sha256": "43283c137cb64f22bfbaaced861f7973944e23f2c874aa6bdeba2269182f2939",
+  "controller": "lle2026_dfsm/Direct",
+  "recorded_frames": 25000,
+  "scored_frames": 20000,
+  "commanded_joints": 4,
+  "scored_duration_s": 20,
+  "max_abs_reconstruction_errors": {
+    "WBDS01 trajectory and derivatives": 3.637978807091713e-12,
+    "velocity difference": 1.1374368114047684e-10,
+    "error": 1.426636586643326e-14,
+    "surface": 5.794476010123617e-12,
+    "gain_V": 0.0,
+    "layer_deg_s2": 0.0,
+    "raw_V": 6.661338147750939e-15,
+    "clipped_V": 0.0,
+    "current_A": 2.6645352591003757e-15,
+    "torque_Nm": 1.0658141036401503e-14,
+    "Gazebo_net_effort_Nm": 1.2434497875801753e-14
+  }
+}

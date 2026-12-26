@@ -1,0 +1,14 @@
+# Virtual current-regulated drive, illustrative values for simulation only.
+# The input voltage denotes a drive command. No electrical bus model.
+motor_Nm_per_A: 0.080
+ratio: 60.0
+efficiency: 0.85
+lag_s: 0.025
+current_cap_A: 12.0
+voltage_cap_V: 12.0
+rig:
+  hip_A_per_V: 0.05
+  knee_A_per_V: 0.0125
+mannequin:
+  hip_A_per_V: 1.0
+  knee_A_per_V: 0.25
