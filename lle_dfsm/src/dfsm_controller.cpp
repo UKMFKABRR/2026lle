@@ -241,13 +241,15 @@ CallbackReturn DfsmController::on_activate(const rclcpp_lifecycle::State &)
   ref_t_ = 0.0;
   trial_active_ = trial_armed_ = false;
   apply_settings(idle_settings_);
-  request_buffer_.reset();
   return CallbackReturn::SUCCESS;
 }
 
 CallbackReturn DfsmController::on_deactivate(const rclcpp_lifecycle::State &)
 {
   for (auto & c : command_interfaces_) {c.set_value(0.0);}
+  // Drop old requests here, not in on_activate: a request can arrive between configure and
+  // activate, and must still start its trial.
+  request_buffer_.reset();
   return CallbackReturn::SUCCESS;
 }
 
