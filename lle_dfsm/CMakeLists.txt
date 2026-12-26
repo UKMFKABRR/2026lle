@@ -44,6 +44,8 @@ if(BUILD_TESTING)
   find_package(ament_cmake_pytest REQUIRED)
   ament_add_gtest(test_dfsm_core test/test_dfsm_core.cpp)
   target_include_directories(test_dfsm_core PRIVATE include)
+  ament_add_gtest(test_trial_request test/test_trial_request.cpp ENV ROS_LOCALHOST_ONLY=1)
+  target_link_libraries(test_trial_request dfsm_controller)
   ament_add_pytest_test(test_dfsm_python test
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
     TIMEOUT 600)
