@@ -13,3 +13,33 @@ jobs:
       - run: cd lle && python -m pytest -q test
       - run: PYTHONPATH=lle:lle_patient python -m pytest -q lle_patient/test
       - run: cd lle_dfsm && python -m pytest -q test  # Bayesian search vs the paper's log
+
+  ros2-tests:
+    # Builds the DFSM controller and runs its C++ and Python tests on ROS 2 Humble, without Gazebo.
+    runs-on: ubuntu-22.04
+    container: ros:humble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/2026lle
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install -y --from-paths src/2026lle/lle src/2026lle/lle_dfsm --ignore-src \
+            -t buildtool -t build -t build_export -t test
+          apt-get install -y python3-numpy python3-sklearn python3-yaml
+      - name: Build
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-up-to lle_dfsm
+      - name: Test
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --packages-select lle_dfsm --event-handlers console_direct+
+          colcon test-result --verbose
