@@ -32,5 +32,23 @@ Compared with the least-error fixed pair, DFSM reduced voltage variation by 39.1
 command reached the 12 V limit. The paper reports the same trade-off on the identified models over
 41 profiles: −31.17 % and −20.35 % in variation, and +24.06 % and +15.77 % in RMSE.
 
+## Simulation figure
+
+![DFSM simulation in Gazebo](images/dfsm_gazebo_simulation.png)
+
+Right leg over two gait cycles of the evaluation trial (noise seed 7, evaluation loads). The camera
+frames come from a separate DFSM run with the same settings. Error is prescribed minus measured
+angle. The fixed controller holds 8 V at the hip, 7.25 V at the knee and 200 deg/s² at both.
+This figure comes from a later real-time run with the saved ranges. No new search was run. Its
+20 s metrics, computed by the controller at 1 kHz, agree with the table above:
+
+| Controller | Hip RMSE (deg) | Hip TV (V/s) | Knee RMSE (deg) | Knee TV (V/s) |
+|---|---|---|---|---|
+| Fixed, least error | 0.0351 | 2572.6 | 0.0779 | 4506.4 |
+| DFSM (both) | 0.0431 | 1567.8 | 0.0868 | 2798.5 |
+
+About 1 % of the 1 kHz samples were not received by the recorder, so the plotted lines join
+across gaps of up to 8 ms. The metrics are unaffected.
+
 This is one waveform (WBDS01), one noise seed and one drive parameterization. It shows that
 the pipeline works and the trade-off appears. It is not a statistical result.

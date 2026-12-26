@@ -41,6 +41,14 @@ ros2 launch lle_dfsm dfsm_sim.launch.py headless:=true fast:=true     # then, in
 ros2 run lle_dfsm bo_range_search --backend gazebo --evaluate
 ```
 
+![DFSM simulation in Gazebo](docs/images/dfsm_gazebo_simulation.png)
+
+Right leg over two gait cycles of the evaluation trial (noise seed 7, evaluation loads). The camera
+frames come from a separate DFSM run with the same settings. Error is prescribed minus measured
+angle. The fixed controller holds 8 V at the hip, 7.25 V at the knee and 200 deg/s² at both.
+Over the full 20 s, DFSM lowered voltage variation by 39 % at the hip and 38 % at the knee, with
+RMSE 23 % and 11 % higher. See [the example results](docs/dfsm_gazebo_example.md).
+
 ## Contents
 
 ```
